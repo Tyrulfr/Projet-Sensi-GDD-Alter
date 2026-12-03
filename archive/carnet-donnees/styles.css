@@ -1,0 +1,63 @@
+/*
+ * Copie des règles du bouton « Les données en jeu ».
+ * Elles sont encore dans src/css/main.css. Ce fichier n'est pas chargé.
+ */
+
+main.carnet-ouvert { max-width: 72rem; }
+body:has(main.carnet-ouvert) .entete-inner,
+body:has(main.carnet-ouvert) .pied { max-width: 72rem; }
+
+.lecon-cadre.est-ouvert {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; align-items: start;
+}
+.lecon-cadre.est-ouvert .lecon-colonne { grid-column: 1; grid-row: 1; }
+
+.carnet { align-self: flex-end; margin: 0 0 .75rem; }
+.lecon-cadre.est-ouvert .carnet {
+  grid-column: 2; grid-row: 1;
+  align-self: start; position: sticky; top: 1rem; margin: 0;
+  max-height: calc(100vh - 2rem); overflow: auto;
+}
+.carnet-interrupteur {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid var(--couleur-bordure); background: var(--couleur-surface);
+  color: var(--couleur-texte); font: inherit; font-weight: 700;
+  border-radius: 999px; padding: .45rem .9rem; cursor: pointer;
+}
+.carnet-interrupteur.a-nouveaute { border-color: var(--couleur-primaire); }
+.carnet-pastille {
+  font-size: .75rem; font-weight: 700; color: var(--couleur-primaire);
+  background: var(--couleur-primaire-clair); border-radius: 999px; padding: .1rem .45rem;
+}
+.carnet-fond { display: none; }
+.carnet-panneau {
+  margin-top: .6rem; background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure); border-radius: var(--rayon); padding: .9rem 1rem;
+}
+.carnet-entete { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.carnet-entete h2 { margin: 0; font-size: 1.05rem; }
+.carnet-fermer {
+  border: 0; background: transparent; color: var(--couleur-primaire);
+  font: inherit; font-weight: 700; cursor: pointer; padding: .2rem;
+}
+.carnet-liste { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.carnet-entree { border-top: 1px solid var(--couleur-bordure); padding-top: .7rem; }
+.carnet-entree h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.carnet-entree p, .carnet-traces { margin: .2rem 0; font-size: .92rem; }
+.carnet-role { font-weight: 700; color: var(--couleur-texte-doux); }
+.carnet-etat { background: var(--couleur-primaire-clair); border-radius: var(--rayon); padding: .35rem .5rem; }
+.carnet-traces { list-style: none; padding: .35rem .5rem; background: var(--couleur-alerte-clair); border-radius: var(--rayon); }
+.carnet-vide { margin: .8rem 0 0; color: var(--couleur-texte-doux); }
+
+@media (max-width: 52rem) {
+  .lecon-cadre.est-ouvert .carnet { position: static; max-height: none; overflow: visible; }
+  .lecon-cadre.est-ouvert .carnet-fond {
+    display: block; position: fixed; inset: 0; z-index: 29;
+    background: rgba(20, 16, 28, .4); border: 0; padding: 0; cursor: pointer;
+  }
+  .lecon-cadre.est-ouvert .carnet-panneau {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 30;
+    width: min(22rem, 92vw); margin: 0; overflow: auto;
+    border-radius: 0; box-shadow: -8px 0 24px rgba(20, 16, 28, .18);
+  }
+}

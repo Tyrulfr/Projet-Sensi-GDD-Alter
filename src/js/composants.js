@@ -1042,15 +1042,20 @@
     var message = h('div', { class: 'activite-message', id: id + '-message', role: 'status' });
     var implication = null;
     if (choixRetenu) {
-      var texteImplication = [
-        h('p', { class: 'feedback-titre', text: 'Ce que ton choix change' }),
-        h('p', { text: choixRetenu.implication })
-      ];
-      var figure = schemaEcart(choixRetenu.schema);
+      var contenuImplication = o.video
+        ? [h('p', { class: 'feedback-titre', text: 'Ce que ton choix change' }), UI.video(o.video)]
+        : (function () {
+          var texteImplication = [
+            h('p', { class: 'feedback-titre', text: 'Ce que ton choix change' }),
+            h('p', { text: choixRetenu.implication })
+          ];
+          var figure = schemaEcart(choixRetenu.schema);
+          return figure ? [h('div', { class: 'decision-suite' }, [h('div', { class: 'decision-texte' }, texteImplication), figure])] : texteImplication;
+        })();
       implication = h('div', {
         class: 'decision-implication' + (LIBELLES_PERTINENCE[choixRetenu.pertinence] ? ' decision-' + choixRetenu.pertinence : ''),
         id: id + '-implication', tabindex: '-1'
-      }, figure ? h('div', { class: 'decision-suite' }, [h('div', { class: 'decision-texte' }, texteImplication), figure]) : texteImplication);
+      }, contenuImplication);
     }
 
     var actions = h('div', { class: 'actions' });
@@ -1082,6 +1087,48 @@
       implication,
       actions
     ]);
+  };
+
+  UI.video = function (src, o) {
+    o = o || {};
+    var secours = h('p', {
+      class: 'video-secours', hidden: true,
+      text: 'La vidéo ne s\'affiche pas. Choisis la version texte, en haut de la page.'
+    });
+    var lecteur = h('video', {
+      controls: true, playsinline: true, preload: 'metadata', src: src,
+      onerror: function () { secours.hidden = false; }
+    });
+    return h('figure', { class: 'bloc-video' }, [
+      o.titre ? h('figcaption', { text: o.titre }) : null,
+      lecteur,
+      secours
+    ]);
+  };
+
+  /* Version texte : une étape par bloc. Version vidéo : les blocs d'un même groupe n'en font qu'une. */
+  GDD.planLecon = function (lecon, video) {
+    var blocs = (lecon && lecon.blocs) || [];
+    var groupes = video && lecon.affichage && lecon.affichage.videos && lecon.affichage.videos.groupes;
+    var plan = [];
+    var i = 0;
+    while (i < blocs.length) {
+      var bloc = blocs[i];
+      var nom = groupes && bloc.groupeVideo && groupes[bloc.groupeVideo] ? bloc.groupeVideo : null;
+      if (nom) {
+        var debut = i;
+        var membres = [bloc];
+        while (i + 1 < blocs.length && blocs[i + 1].groupeVideo === nom) {
+          i += 1;
+          membres.push(blocs[i]);
+        }
+        plan.push({ index: debut, blocs: membres, groupe: nom });
+      } else {
+        plan.push({ index: i, blocs: [bloc] });
+      }
+      i += 1;
+    }
+    return plan;
   };
 
   /* Panneau rappelé à la demande. Fermé, seul l'interrupteur est visible. */

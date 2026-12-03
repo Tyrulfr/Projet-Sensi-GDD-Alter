@@ -1004,6 +1004,22 @@
     });
   }
 
+  function lancerAffichage(module) {
+    test('Module 1 : la version vidéo regroupe la conclusion et garde un film par choix', function () {
+      var lecon = module.lecons.filter(function (l) { return l.id === 'm01-l1'; })[0];
+      egal(GDD.planLecon(lecon, false).length, lecon.blocs.length);
+      var plan = GDD.planLecon(lecon, true);
+      egal(plan.length, lecon.blocs.length - 2);
+      egal(plan[0].blocs[0].type, 'situation');
+      egal(plan[1].blocs[0].id, 'm01-d1');
+      egal(plan[2].groupe, 'conclusion');
+      egal(plan[2].blocs.map(function (b) { return b.type; }), ['visuel', 'definition', 'visuel']);
+      egal(plan[3].blocs[0].type, 'activite');
+      egal(plan[4].blocs[0].type, 'aretenir');
+      egal(Object.keys(lecon.affichage.videos.decisions['m01-d1']).sort(), ['a', 'b']);
+    });
+  }
+
   function lancerCarnet() {
     test('Carnet : une donnée apparaît après un choix, avec sa trace', function () {
       var def = { donnees: [
@@ -1043,6 +1059,6 @@
     return fetch('../contenus/modules/' + fichier).then(function (r) { return r.json(); });
   }
   Promise.all([charger('module-01.json'), charger('module-02.json'), charger('module-03.json'), charger('module-04.json'), charger('module-05.json'), charger('module-06.json'), charger('module-07.json')])
-    .then(function (mods) { lancer(mods[0]); lancerModule2(mods[1]); lancerModule3(mods[2]); lancerModule4(mods[3]); lancerModule5(mods[4]); lancerModule6(mods[5]); lancerModule7(mods[6]); lancerProfils(); lancerCarnet(); afficher(); })
+    .then(function (mods) { lancer(mods[0]); lancerModule2(mods[1]); lancerModule3(mods[2]); lancerModule4(mods[3]); lancerModule5(mods[4]); lancerModule6(mods[5]); lancerModule7(mods[6]); lancerProfils(); lancerAffichage(mods[0]); lancerCarnet(); afficher(); })
     .catch(function (e) { document.getElementById('resume').textContent = 'Impossible de charger le contenu : ' + e.message; });
 })();

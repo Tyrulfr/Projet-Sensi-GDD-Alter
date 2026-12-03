@@ -36,11 +36,20 @@ def ecrire(chemin, texte):
     chemin.write_text(texte, encoding="utf-8")
 
 
-def copier_moteur(destination):
+def medias_du_module(module):
+    return sorted(set(re.findall(r"medias/[a-z0-9][a-z0-9./_-]*\.(?:mp4|webm)", json.dumps(module))))
+
+
+def copier_moteur(destination, module):
     shutil.copytree(SRC / "js", destination / "assets" / "js")
     shutil.copytree(SRC / "css", destination / "assets" / "css")
-    if (SRC / "medias").exists():
-        shutil.copytree(SRC / "medias", destination / "assets" / "medias")
+    for rel in medias_du_module(module):
+        source = SRC / rel
+        if not source.is_file():
+            continue
+        cible = destination / "assets" / rel
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, cible)
 
 
 def empreinte_sources():
@@ -233,7 +242,7 @@ def construire():
 
     print("2. Site web -> index.html (racine) + contenus/contenu.js")
     ecrire(RACINE / "contenus" / "contenu.js", fichier_contenu(catalogue, modules))
-    config_web = {"mode": "web", "exports": {mid: "exports/" + nom_archive(m) for mid, m in modules.items()}}
+    config_web = {"mode": "web", "base": "src/", "exports": {mid: "exports/" + nom_archive(m) for mid, m in modules.items()}}
     ecrire(RACINE / "index.html", page_index(catalogue, config_web, catalogue["titre"], empreinte,
                                              "src/", "contenus/contenu.js"))
     problemes += [f"site : ressource manquante {m}" for m in verifier_references(RACINE)]
@@ -256,10 +265,10 @@ def construire():
             print(f"   ancien package supprimé : {perime.relative_to(RACINE)}")
     for mid, module in modules.items():
         dossier = DIST / "scorm" / mid
-        copier_moteur(dossier)
+        copier_moteur(dossier, module)
         ecrire(dossier / "assets" / "js" / "contenu.js", fichier_contenu(catalogue, {mid: module}))
         titre = f"Module {module['numero']} - {module['titre']}"
-        ecrire(dossier / "index.html", page_index(catalogue, {"mode": "scorm", "module": mid}, titre, empreinte,
+        ecrire(dossier / "index.html", page_index(catalogue, {"mode": "scorm", "module": mid, "base": "assets/"}, titre, empreinte,
                                                   "assets/", "assets/js/contenu.js"))
         if module.get("fiche"):
             ecrire(dossier / nom_fiche(module), page_fiche(catalogue, module))

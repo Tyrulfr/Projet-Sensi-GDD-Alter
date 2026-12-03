@@ -21,6 +21,26 @@
       "id": "m01-l1",
       "type": "lecon",
       "titre": "Des données partout dans mon travail",
+      "affichage": {
+        "texte": "Version texte",
+        "video": "Version vidéo",
+        "portee": "La version vidéo concerne cette leçon. La suite du module reste en texte.",
+        "videos": {
+          "situation": "medias/m01/situation.mp4",
+          "decisions": {
+            "m01-d1": {
+              "a": "medias/m01/choix-a.mp4",
+              "b": "medias/m01/choix-b.mp4"
+            }
+          },
+          "groupes": {
+            "conclusion": {
+              "src": "medias/m01/conclusion.mp4",
+              "titre": "Ce que tu viens de manipuler, les définitions, et la même logique dans tous les services"
+            }
+          }
+        }
+      },
       "blocs": [
         {
           "type": "situation",
@@ -67,6 +87,7 @@
         },
         {
           "type": "visuel",
+          "groupeVideo": "conclusion",
           "titre": "Ce que tu viens de manipuler",
           "chapo": "Tu as utilisé des données. Une fois organisées, elles deviennent une information utile.",
           "etapes": [
@@ -96,6 +117,7 @@
         },
         {
           "type": "definition",
+          "groupeVideo": "conclusion",
           "entrees": [
             {
               "terme": "Donnée",
@@ -113,6 +135,7 @@
         },
         {
           "type": "visuel",
+          "groupeVideo": "conclusion",
           "variante": "services",
           "titre": "La même logique dans tous les services",
           "cas": [

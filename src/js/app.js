@@ -90,6 +90,60 @@
     return h('a', { class: 'bouton ' + (classe || 'bouton-principal'), href: href }, texte);
   }
 
+  function urlMedia(chemin) {
+    var base = config.base || (modeScorm ? 'assets/' : 'src/');
+    return base + String(chemin || '').replace(/^\//, '');
+  }
+
+  function modeAffichage(moduleId) {
+    etat.affichage = etat.affichage || {};
+    if (etat.affichage[moduleId]) { return etat.affichage[moduleId]; }
+    var valeur = 'texte';
+    try { valeur = root.localStorage.getItem('ups-gdd:v1:affichage:' + moduleId) || 'texte'; } catch (e) { valeur = 'texte'; }
+    if (valeur !== 'video') { valeur = 'texte'; }
+    etat.affichage[moduleId] = valeur;
+    return valeur;
+  }
+
+  function choisirAffichage(moduleId, valeur) {
+    etat.affichage = etat.affichage || {};
+    etat.affichage[moduleId] = valeur === 'video' ? 'video' : 'texte';
+    try { root.localStorage.setItem('ups-gdd:v1:affichage:' + moduleId, etat.affichage[moduleId]); } catch (e) { /* préférence non enregistrée */ }
+    etat.focus = 'affichage-' + moduleId;
+    annoncer(etat.affichage[moduleId] === 'video' ? 'Version vidéo.' : 'Version texte.');
+    afficher();
+  }
+
+  function leconVideo(mod) {
+    var trouve = null;
+    (mod.lecons || []).some(function (l) {
+      if (l.affichage && l.affichage.videos) { trouve = l; return true; }
+      return false;
+    });
+    return trouve;
+  }
+
+  function interrupteurAffichage(moduleId, lecon, avecPortee) {
+    var aff = (lecon && lecon.affichage) || {};
+    var valeur = modeAffichage(moduleId);
+    function bouton(id, libelle) {
+      var actif = valeur === id;
+      return h('button', {
+        type: 'button',
+        class: 'bouton ' + (actif ? 'bouton-principal' : 'bouton-secondaire'),
+        'aria-pressed': actif ? 'true' : 'false',
+        onclick: function () { if (!actif) { choisirAffichage(moduleId, id); } }
+      }, libelle);
+    }
+    return h('div', { class: 'affichage', id: 'affichage-' + moduleId, tabindex: '-1' }, [
+      h('div', { class: 'affichage-choix', role: 'group', 'aria-label': 'Choisir la version' }, [
+        bouton('texte', aff.texte || 'Version texte'),
+        bouton('video', aff.video || 'Version vidéo')
+      ]),
+      avecPortee && aff.portee ? h('p', { class: 'affichage-aide', text: aff.portee }) : null
+    ]);
+  }
+
   /* ---------- Carnet des données ---------- */
 
   function carnetOuvert() {
@@ -166,12 +220,9 @@
     };
   }
 
+  /* Bouton « Les données en jeu » retiré de l'écran. Copie et remise en route : archive/carnet-donnees/. */
   function avecCarnet(vue) {
-    if (!catalogue.carnet || !Array.isArray(vue)) { return vue; }
-    return [h('div', { class: 'lecon-cadre' + (carnetOuvert() ? ' est-ouvert' : '') }, [
-      UI.carnet(optionsCarnet()),
-      h('div', { class: 'lecon-colonne' }, vue)
-    ])];
+    return vue;
   }
 
   function rafraichirCarnet() {
@@ -607,6 +658,7 @@
       modeScorm ? null : h('p', { class: 'fil' }, h('a', { href: '#/parcours' }, '← Parcours')),
       h('p', { class: 'surtitre', text: 'Module ' + mod.numero }),
       h('h1', { tabindex: '-1', text: mod.titre }),
+      leconVideo(mod) ? interrupteurAffichage(mod.id, leconVideo(mod), true) : null,
       mod.sousTitre ? h('p', { class: 'chapo', text: mod.sousTitre }) : null,
       h('p', { class: mod.sousTitre ? null : 'chapo', text: mod.objectif }),
       avertissement(),
@@ -632,6 +684,7 @@
     var rang = m.lecons.slice(0, index + 1).filter(function (x) { return x.type === 'lecon'; }).length;
     return h('div', { class: 'lecon-entete' }, [
       h('p', { class: 'fil' }, h('a', { href: lienModule(m.module.id) }, '← Module ' + m.module.numero + ' : ' + m.module.titre)),
+      l.affichage ? interrupteurAffichage(m.module.id, l, false) : null,
       h('p', { class: 'surtitre', text: l.type === 'lecon' ? 'Leçon ' + rang + ' sur ' + nbLecons : (l.surtitre || 'Évaluation') }),
       h('h1', { tabindex: '-1', text: l.titre }),
       etape ? h('p', { class: 'etape', text: 'Étape ' + etape.courante + ' sur ' + etape.total }) : null,
@@ -664,18 +717,31 @@
     if (l.type === 'evaluation') { return pageEvaluation(m, index); }
 
     var total = l.blocs.length;
+    var videos = modeAffichage(m.module.id) === 'video' && l.affichage && l.affichage.videos ? l.affichage.videos : null;
+    var plan = GDD.planLecon(l, !!videos);
     var dejaVue = m.estVue(l.id);
     var dernierRepondu = -1;
     l.blocs.forEach(function (b, i) {
       if (b.type === 'activite' && m.reponseEnregistree(b.ref)) { dernierRepondu = i; }
     });
     var nb = dejaVue ? total : Math.min(Math.max(etat.revele[l.id] || 1, dernierRepondu + 1), total);
+    var etapesVisibles = plan.filter(function (e) { return e.index < nb; });
     var bloque = null;
 
     var blocs = h('div', { class: 'lecon-blocs' });
-    l.blocs.slice(0, nb).forEach(function (b, i) {
+    etapesVisibles.forEach(function (etape) {
+      var b = etape.blocs[0];
+      var i = etape.index;
       var el;
-      if (b.type === 'chronologie') {
+      if (etape.groupe) {
+        var g = videos.groupes[etape.groupe];
+        el = h('div', { class: 'bloc' }, [UI.video(urlMedia(g.src), { titre: g.titre })]);
+      } else if (videos && b.type === 'situation' && videos.situation) {
+        el = h('div', { class: 'bloc bloc-situation' }, [
+          h('p', { class: 'bloc-etiquette' }, [h('span', { 'aria-hidden': 'true', text: '💬 ' }), 'Situation']),
+          UI.video(urlMedia(videos.situation), { titre: 'La situation' })
+        ]);
+      } else if (b.type === 'chronologie') {
         var cle = l.id + '-' + i;
         var enCours = !dejaVue && i === nb - 1;
         var visibles = enCours ? (etat.chrono[cle] || 1) : b.etapes.length;
@@ -762,8 +828,11 @@
       } else if (b.type === 'decision') {
         var codeDecision = m.choixCarnet(b.id);
         if (!codeDecision && i === nb - 1) { bloque = 'Choisis une réponse pour continuer.'; }
+        var srcDecision = videos && videos.decisions && videos.decisions[b.id] && codeDecision
+          ? videos.decisions[b.id][codeDecision] : null;
         el = UI.decision(b, {
           code: codeDecision,
+          video: srcDecision ? urlMedia(srcDecision) : null,
           choisir: function (c) {
             m.choisirCarnet(b.id, c);
             marquerCarnetNouveau();
@@ -791,14 +860,18 @@
     });
 
     var pied;
+    var courante = etapesVisibles.length;
+    var totalEtapes = plan.length;
     if (nb < total) {
+      var etapeCourante = etapesVisibles[etapesVisibles.length - 1];
+      var indexSuivant = etapeCourante.index + etapeCourante.blocs.length;
       pied = h('div', { class: 'actions actions-continuer' }, [
-        h('span', { class: 'etape', text: 'Étape ' + nb + ' sur ' + total }),
+        h('span', { class: 'etape', text: 'Étape ' + courante + ' sur ' + totalEtapes }),
         bloque ? h('p', { class: 'aide', text: bloque }) : h('button', {
           type: 'button', class: 'bouton bouton-principal',
           onclick: function () {
-            etat.revele[l.id] = nb + 1;
-            etat.focus = 'bloc-' + l.id + '-' + nb;
+            etat.revele[l.id] = indexSuivant + 1;
+            etat.focus = 'bloc-' + l.id + '-' + indexSuivant;
             afficher();
           }
         }, 'Continuer')
@@ -808,7 +881,7 @@
       pied = navigationLecon(m, index);
     }
 
-    return [enteteLecon(m, index, nb < total ? { courante: nb, total: total } : null), avertissement(), blocs, pied];
+    return [enteteLecon(m, index, nb < total ? { courante: courante, total: totalEtapes } : null), avertissement(), blocs, pied];
   }
 
   function correctionsDepuis(m, lecon, codes) {
@@ -1377,7 +1450,7 @@
     var surLecon = /lecon/.test(root.location.hash || '');
     conteneur.classList.toggle('page-large', !modeScorm && /^#\/(parcours|testeurs)\/?$/.test(root.location.hash || ''));
     conteneur.classList.toggle('page-lecon', surLecon);
-    conteneur.classList.toggle('carnet-ouvert', surLecon && carnetOuvert());
+    conteneur.classList.remove('carnet-ouvert');
     var enteteEl = document.getElementById('entete');
     if (enteteEl && !modeScorm) { enteteEl.innerHTML = ''; enteteEl.appendChild(entete()); }
     conteneur.innerHTML = '';

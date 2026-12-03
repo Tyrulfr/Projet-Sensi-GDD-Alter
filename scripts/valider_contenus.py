@@ -257,6 +257,69 @@ def valider_fiche(f, lieu, r):
             r.erreur(lieu, f"« fiche.reflexes » {j} : « titre », « texte » et « question » sont obligatoires")
 
 
+RE_MEDIA = re.compile(r"^medias/[a-z0-9][a-z0-9./_-]*\.(mp4|webm)$")
+
+
+def valider_media(chemin, lieu, r):
+    if not isinstance(chemin, str) or not RE_MEDIA.match(chemin) or ".." in chemin:
+        r.erreur(lieu, f"chemin de vidéo invalide : {chemin}")
+        return
+    if not (RACINE / "src" / chemin).is_file():
+        r.erreur(lieu, f"vidéo introuvable : {chemin}")
+
+
+def valider_affichage(lec, lieu, r):
+    aff = lec.get("affichage")
+    if not isinstance(aff, dict):
+        r.erreur(lieu, "« affichage » doit être un objet")
+        return
+    videos = aff.get("videos")
+    if not isinstance(videos, dict):
+        r.erreur(lieu, "« affichage.videos » manquant")
+        return
+    valider_media(videos.get("situation"), f"{lieu}, vidéo de situation", r)
+    blocs = lec.get("blocs") or []
+    decisions = {b.get("id"): b for b in blocs if b.get("type") == "decision"}
+    prevues = videos.get("decisions") or {}
+    if not isinstance(prevues, dict) or not prevues:
+        r.erreur(lieu, "« affichage.videos.decisions » manquant")
+    for did, choix_video in prevues.items():
+        decision = decisions.get(did)
+        if not decision:
+            r.erreur(lieu, f"vidéo de décision « {did} » : cette décision n'est pas dans la leçon")
+            continue
+        ids = [c.get("id") for c in decision.get("choix") or []]
+        if set(choix_video or {}) != set(ids):
+            r.erreur(lieu, f"vidéo de décision « {did} » : une vidéo par choix ({', '.join(ids)})")
+        for cid, chemin in (choix_video or {}).items():
+            valider_media(chemin, f"{lieu}, vidéo du choix « {cid} »", r)
+    groupes = videos.get("groupes") or {}
+    if not isinstance(groupes, dict):
+        r.erreur(lieu, "« affichage.videos.groupes » doit être un objet")
+        groupes = {}
+    for nom, g in groupes.items():
+        if not isinstance(g, dict) or not texte_present(g, "titre"):
+            r.erreur(lieu, f"groupe vidéo « {nom} » : « titre » manquant")
+        else:
+            valider_media(g.get("src"), f"{lieu}, groupe vidéo « {nom} »", r)
+    vus = []
+    for b in blocs:
+        nom = b.get("groupeVideo")
+        if not nom:
+            continue
+        if nom not in groupes:
+            r.erreur(lieu, f"« groupeVideo » « {nom} » sans vidéo")
+        vus.append(nom)
+    if vus:
+        nom = vus[0]
+        if any(x != nom for x in vus):
+            r.erreur(lieu, "une leçon ne regroupe qu'une seule série de blocs en vidéo")
+        debut = next(i for i, b in enumerate(blocs) if b.get("groupeVideo") == nom)
+        fin = len(blocs) - 1 - next(i for i, b in enumerate(reversed(blocs)) if b.get("groupeVideo") == nom)
+        if any(b.get("groupeVideo") != nom for b in blocs[debut:fin + 1]):
+            r.erreur(lieu, f"les blocs du groupe vidéo « {nom} » doivent se suivre")
+
+
 def valider_module(mod, entree, r, ids_globaux, renvois, ids_donnees, ids_sources):
     lieu = f"module {entree.get('id')}"
     if "fiche" in mod:
@@ -445,6 +508,8 @@ def valider_module(mod, entree, r, ids_globaux, renvois, ids_donnees, ids_source
                             r.erreur(blieu, f"étape {j} : « titre » et « texte » sont obligatoires")
                 elif not texte_present(b, "texte"):
                     r.erreur(blieu, "« texte » manquant")
+            if "affichage" in lec:
+                valider_affichage(lec, llieu, r)
             if blocs and blocs[-1].get("type") != "aretenir":
                 r.avertir(llieu, "la leçon ne se termine pas par un bloc « aretenir »")
         elif lec.get("type") == "evaluation":
