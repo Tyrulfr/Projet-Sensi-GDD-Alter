@@ -43,7 +43,7 @@
       if (!info.ok) {
         m = new GDD.Moteur(module, new GDD.TraceurMemoire());
         m.demarrer();
-        etat.avertissement = 'Aperçu hors plateforme : la connexion au LMS n\'a pas été trouvée. Ta progression ne sera pas enregistrée.';
+        etat.avertissement = 'Aperçu hors plateforme : la connexion au LMS n\'a pas été trouvée. Votre progression ne sera pas enregistrée.';
       } else if (info.lectureSeule) {
         etat.avertissement = 'Mode consultation : la plateforme n\'enregistre pas de nouveaux résultats.';
       }
@@ -51,7 +51,7 @@
       m = new GDD.Moteur(module, new GDD.TraceurLocal(catalogue.id, idModule, testeurActif()));
       var infoLocal = m.demarrer();
       if (!infoLocal.persistant) {
-        etat.avertissement = 'Ton navigateur bloque l\'enregistrement local : la progression sera perdue à la fermeture.';
+        etat.avertissement = 'Votre navigateur bloque l\'enregistrement local : la progression sera perdue à la fermeture.';
       }
     }
     etat.moteurs[idModule] = m;
@@ -335,7 +335,7 @@
       ]),
       avertissement(),
       h('section', { class: 'carte' }, [
-        h('h2', { text: 'À l\'issue de la formation, tu sauras' }),
+        h('h2', { text: 'À l\'issue de la formation, vous saurez' }),
         h('ul', { class: 'liste-objectifs' }, catalogue.objectifs.map(function (o) { return h('li', { text: o }); }))
       ])
     ];
@@ -355,7 +355,7 @@
         h('p', { class: 'carte-module-duree', text: 'Durée estimée : ' + mi.duree + ' min' }),
         st ? UI.barreProgression(st.progression, 'Progression du module ' + mi.numero) : null,
         st && st.score !== null ? h('p', { class: 'carte-module-score', text: st.seuil === null
-          ? 'Résultat du défi : ' + st.score + ' %. Il ne décide pas si le module est terminé.'
+          ? 'Résultat de l\'évaluation : ' + st.score + ' %. Il ne décide pas si le module est terminé.'
           : 'Meilleur score : ' + st.score + ' %' }) : null,
         mi.disponible ? h('div', { class: 'actions' }, lienBouton(st.completion === 'non-commence' ? 'Commencer' : 'Accéder au module', lienModule(mi.id))) : null
       ]));
@@ -427,8 +427,8 @@
             : h('li', null, [h('span', { 'aria-hidden': 'true', text: p.termines === p.total ? '✓ ' : '○ ' }),
               'terminer les ' + p.total + ' modules (' + p.termines + ' sur ' + p.total + ' pour l\'instant)']),
           finale ? h('li', null, [h('span', { 'aria-hidden': 'true', text: (p.conditions.reussiteModuleFinal === false ? p.finalTermine : p.finalReussi) ? '✓ ' : '○ ' }),
-            p.conditions.reussiteModuleFinal === false ? 'terminer la mission finale (module ' + finale.numero + ')'
-              : 'atteindre le seuil de réussite de la mission finale (module ' + finale.numero + ')']) : null
+            p.conditions.reussiteModuleFinal === false ? 'terminer le cas de synthèse (module ' + finale.numero + ')'
+              : 'atteindre le seuil de réussite du cas de synthèse (module ' + finale.numero + ')']) : null
         ])
       ]);
     }
@@ -449,7 +449,7 @@
       h('ul', { class: 'parcours-etat' }, [
         h('li', null, [h('strong', null, 'Modules commencés : '), p.commences + ' sur ' + p.total]),
         h('li', null, [h('strong', null, 'Modules terminés : '), p.termines + ' sur ' + p.total]),
-        finale ? h('li', null, [h('strong', null, 'Mission finale (module ' + infoModuleCatalogue(finale).numero + ') : '), texteMissionFinale(p.final)]) : null,
+        finale ? h('li', null, [h('strong', null, 'Cas de synthèse (module ' + infoModuleCatalogue(finale).numero + ') : '), texteMissionFinale(p.final)]) : null,
         h('li', null, [h('strong', null, 'Parcours : '), p.termine ? 'terminé' : (p.enCours ? 'en cours' : 'non commencé')])
       ]),
       carteReconnaissance(p, sousTitre)
@@ -502,8 +502,8 @@
       ]));
     });
     return [
-      h('h1', { tabindex: '-1', text: 'Choisis ton profil de bêta-test' }),
-      h('p', { class: 'chapo', text: 'Dix profils pour l\'essai. Chacun a sa propre progression, comme un apprenant distinct. Sur le parcours, suis les modules dans l\'ordre proposé : chacun prépare le suivant. Tu peux aussi en ouvrir un sans avoir fini les précédents. Les modules 6 et 7 reprennent l\'ensemble.' }),
+      h('h1', { tabindex: '-1', text: 'Choisissez votre profil de bêta-test' }),
+      h('p', { class: 'chapo', text: 'Dix profils pour l\'essai. Chacun a sa propre progression, comme un apprenant distinct. Sur le parcours, suivez les modules dans l\'ordre proposé : chacun prépare le suivant. Vous pouvez aussi en ouvrir un sans avoir fini les précédents. Les modules 6 et 7 reprennent l\'ensemble.' }),
       h('p', { class: 'note', role: 'note' }, 'Ce n\'est pas une connexion : le profil est mémorisé dans ce navigateur. Réinitialiser un profil ne touche pas les autres. Dans un LMS, c\'est la plateforme qui distingue les apprenants ; les packages SCORM ne changent pas.'),
       liste
     ];
@@ -515,7 +515,7 @@
     return [
       h('p', { class: 'fil' }, h('a', { href: '#/testeurs' }, '← Testeurs')),
       h('h1', { tabindex: '-1', text: 'Parcours de formation' }),
-      profil ? h('p', { class: 'chapo', text: 'Profil : ' + profil.nom + '. Tu bêta-testes cette version. Suis les modules dans l\'ordre proposé : chacun prépare le suivant. Tu peux aussi en ouvrir un sans avoir fini les précédents ; ta progression reste sur ce profil. Les modules 6 et 7 reprennent l\'ensemble.' }) : null,
+      profil ? h('p', { class: 'chapo', text: 'Profil : ' + profil.nom + '. Vous bêta-testez cette version. Suivez les modules dans l\'ordre proposé : chacun prépare le suivant. Vous pouvez aussi en ouvrir un sans avoir fini les précédents ; votre progression reste sur ce profil. Les modules 6 et 7 reprennent l\'ensemble.' }) : null,
       avertissement(),
       carteParcours('h2'),
       listeModules('h2'),
@@ -537,8 +537,8 @@
     var note = evaluationDu(profil);
     return h('section', { class: 'carte' }, [
       h('h2', { text: 'Évaluation du dispositif' }),
-      h('p', { text: 'Quatorze questions, en quatre volets : utilité, difficulté, navigation, suite que tu donnerais. Ce n\'est pas une note de réussite.' }),
-      h('p', { text: note.complet ? 'Tes quatre moyennes sont enregistrées sur ce profil.' : 'Tu peux répondre en plusieurs fois : chaque réponse est gardée sur ce profil.' }),
+      h('p', { text: 'Quatorze questions, en quatre volets : utilité, difficulté, navigation, suite que vous donneriez. Ce n\'est pas une note de réussite.' }),
+      h('p', { text: note.complet ? 'Vos quatre moyennes sont enregistrées sur ce profil.' : 'Vous pouvez répondre en plusieurs fois : chaque réponse est gardée sur ce profil.' }),
       lienBouton(note.complet ? 'Revoir le questionnaire' : 'Répondre au questionnaire', '#/evaluation')
     ]);
   }
@@ -623,7 +623,7 @@
     return [
       h('p', { class: 'fil' }, h('a', { href: '#/parcours' }, '← Parcours')),
       h('h1', { tabindex: '-1', text: 'Évaluation de la formation' }),
-      h('p', { class: 'chapo', text: 'Profil : ' + profil.nom + '. Quatorze questions pour le bêta-test, sans bonne réponse. Ce questionnaire ne mesure pas ce que tu as retenu : le module 7 s\'en charge.' }),
+      h('p', { class: 'chapo', text: 'Profil : ' + profil.nom + '. Quatorze questions pour le bêta-test, sans bonne réponse. Ce questionnaire ne mesure pas ce que vous avez retenu : le module 7 s\'en charge.' }),
       h('p', { class: 'note', role: 'note' }, 'Réponses gardées dans ce navigateur, pour ce profil seulement. Elles ne sont pas envoyées à une plateforme.'),
       formulaire,
       bilan
@@ -666,12 +666,12 @@
         h('div', { class: 'carte-statut-ligne' }, [UI.badge(st), h('span', { text: 'Durée estimée : ' + mod.duree + ' min' })]),
         UI.barreProgression(st.progression, 'Progression du module'),
         st.score !== null ? h('p', { text: st.seuil === null
-          ? 'Résultat du défi : ' + st.score + ' %. Il ne décide pas si le module est terminé.'
+          ? 'Résultat de l\'évaluation : ' + st.score + ' %. Il ne décide pas si le module est terminé.'
           : 'Meilleur score : ' + st.score + ' % (seuil de réussite : ' + st.seuil + ' %)' }) : null,
         h('div', { class: 'actions' }, lienBouton(libelleAction, lienLecon(mod.id, cible)))
       ]),
       h('section', { class: 'carte' }, [
-        h('h2', { text: 'Dans ce module, tu vas apprendre à' }),
+        h('h2', { text: 'Dans ce module, vous allez apprendre à' }),
         h('ul', { class: 'liste-objectifs' }, mod.objectifsSpecifiques.map(function (o) { return h('li', { text: o.texte }); }))
       ]),
       h('section', { class: 'carte' }, [h('h2', { text: 'Étapes du module' }), lecons])
@@ -708,7 +708,7 @@
     if (!m.estAccessible(index)) {
       return [
         h('h1', { tabindex: '-1', text: l.titre }),
-        h('p', { class: 'note' }, 'Cette étape sera disponible lorsque tu auras parcouru les leçons précédentes.'),
+        h('p', { class: 'note' }, 'Cette étape sera disponible lorsque vous aurez parcouru les leçons précédentes.'),
         lienBouton('Retour au module', lienModule(m.module.id))
       ];
     }
@@ -802,7 +802,7 @@
         var code = m.reponseEnregistree(b.ref);
         if (!code && i === nb - 1) { bloque = 'Réponds à la question pour continuer.'; }
         el = h('div', { class: 'bloc bloc-activite' }, [
-          h('p', { class: 'bloc-etiquette' }, [h('span', { 'aria-hidden': 'true', text: '✎ ' }), 'À toi de jouer']),
+          h('p', { class: 'bloc-etiquette' }, [h('span', { 'aria-hidden': 'true', text: '✎ ' }), 'Mise en situation']),
           UI.activite(b.ref, act, {
             mode: 'formatif',
             code: code,
@@ -827,7 +827,7 @@
         ]);
       } else if (b.type === 'decision') {
         var codeDecision = m.choixCarnet(b.id);
-        if (!codeDecision && i === nb - 1) { bloque = 'Choisis une réponse pour continuer.'; }
+        if (!codeDecision && i === nb - 1) { bloque = 'Choisissez une réponse pour continuer.'; }
         var srcDecision = videos && videos.decisions && videos.decisions[b.id] && codeDecision
           ? videos.decisions[b.id][codeDecision] : null;
         el = UI.decision(b, {
@@ -840,7 +840,7 @@
             afficher();
             var retenu = (b.choix || []).filter(function (x) { return x.id === c; })[0];
             var mots = { bonne: 'Pertinence bonne.', moyenne: 'Pertinence moyenne.', faible: 'Pertinence faible.' };
-            annoncer('Conséquence de ton choix affichée.' + (retenu && mots[retenu.pertinence] ? ' ' + mots[retenu.pertinence] : ''));
+            annoncer('Conséquence de votre choix affichée.' + (retenu && mots[retenu.pertinence] ? ' ' + mots[retenu.pertinence] : ''));
           },
           modifier: function () {
             m.oublierCarnet(b.id);
@@ -965,7 +965,7 @@
           var code = composant.lireReponse();
           if (code === null) {
             message.innerHTML = '';
-            message.appendChild(h('p', { class: 'message-alerte', text: 'Choisis une réponse avant de vérifier.' }));
+            message.appendChild(h('p', { class: 'message-alerte', text: 'Choisissez une réponse avant de vérifier.' }));
             message.focus();
             return;
           }
@@ -1003,7 +1003,7 @@
       enteteLecon(m, index),
       avertissement(),
       d.i === 0 && !d.verifie && l.introduction ? h('p', { class: 'chapo', text: l.introduction }) : null,
-      UI.barreProgression(Math.round(faites / n * 100), 'Progression dans le défi', faites + ' / ' + n),
+      UI.barreProgression(Math.round(faites / n * 100), 'Progression dans l\'évaluation', faites + ' / ' + n),
       h('div', { class: 'bloc bloc-activite' }, composant.element),
       message,
       h('div', { class: 'actions' }, bouton)
@@ -1053,7 +1053,7 @@
       boutons.push(h('button', {
         type: 'button', class: 'bouton bouton-principal',
         onclick: function () {
-          if (composant.lireReponse() === null) { alerter('Choisis une réponse avant de passer à la question suivante.'); return; }
+          if (composant.lireReponse() === null) { alerter('Choisissez une réponse avant de passer à la question suivante.'); return; }
           allerA(i + 1);
         }
       }, 'Question suivante →'));
@@ -1061,7 +1061,7 @@
       boutons.push(h('button', {
         type: 'button', class: 'bouton bouton-principal',
         onclick: function () {
-          if (composant.lireReponse() === null) { alerter('Choisis une réponse avant de valider.'); return; }
+          if (composant.lireReponse() === null) { alerter('Choisissez une réponse avant de valider.'); return; }
           var r = reponses();
           var manquantes = [];
           l.activites.forEach(function (id, k) { if (!r[id]) { manquantes.push(k + 1); } });
@@ -1098,7 +1098,7 @@
     if (!items.length || !items.every(function (it) { return it.activite.remediation; })) { return null; }
     return h('section', { class: 'carte bilan-notions', 'aria-labelledby': 'bilan-notions-titre' }, [
       h('h2', { id: 'bilan-notions-titre', text: 'Mon bilan par notion' }),
-      h('p', { class: 'aide', text: 'Chaque notion n\'est observée ici qu\'à travers une seule situation : ce bilan est une indication pour orienter tes révisions, pas un diagnostic de tes compétences.' }),
+      h('p', { class: 'aide', text: 'Chaque notion n\'est observée ici qu\'à travers une seule situation : ce bilan est une indication pour orienter vos révisions, pas un diagnostic de vos compétences.' }),
       h('ul', { class: 'liste-bilan' }, items.map(function (it) {
         var rem = it.activite.remediation;
         var info = infoModuleCatalogue(rem.module);
@@ -1111,8 +1111,8 @@
           ]),
           it.correct ? null : h('p', { class: 'bilan-resume', html: GDD.util.inlineText(rem.resume) }),
           it.correct ? null : (info.accessible
-            ? h('p', null, h('a', { href: lienModule(rem.module) }, 'Tu peux approfondir ce point dans le ' + libelleModule))
-            : h('p', { text: 'Tu peux approfondir ce point dans le ' + libelleModule + ' du parcours.' }))
+            ? h('p', null, h('a', { href: lienModule(rem.module) }, 'Vous pouvez approfondir ce point dans le ' + libelleModule))
+            : h('p', { text: 'Vous pouvez approfondir ce point dans le ' + libelleModule + ' du parcours.' }))
         ]);
       }))
     ]);
@@ -1148,7 +1148,7 @@
       modeScorm
         ? (r ? h('section', { class: 'carte reconnaissance' }, [
           h('h2', { text: 'Reconnaissance du parcours' }),
-          h('p', { text: 'Ton score et ton statut sont transmis à la plateforme de formation. L\'éventuelle attribution d\'un badge « ' + r.titre + ' » est gérée par la plateforme, selon les règles définies par l\'établissement.' })
+          h('p', { text: 'Votre score et votre statut sont transmis à la plateforme de formation. L\'éventuelle attribution d\'un badge « ' + r.titre + ' » est gérée par la plateforme, selon les règles définies par l\'établissement.' })
         ]) : null)
         : carteParcours('h2'),
       actions
@@ -1223,12 +1223,12 @@
     var message = avecSeuil
       ? h('p', { class: 'resultat-message' }, [
         h('span', { 'aria-hidden': 'true', text: reussi ? '✓ ' : '↻ ' }),
-        reussi ? 'Seuil de réussite atteint (' + st.seuil + ' %). ' + (texteMessage || 'Bravo !')
-          : 'Le seuil de réussite (' + st.seuil + ' %) n\'est pas encore atteint. ' + (texteMessage || 'Relis les corrections ci-dessous, puis recommence quand tu le souhaites.')
+        reussi ? 'Seuil de réussite atteint (' + st.seuil + ' %). ' + (texteMessage || 'Évaluation réussie.')
+          : 'Le seuil de réussite (' + st.seuil + ' %) n\'est pas encore atteint. ' + (texteMessage || 'Relisez les corrections ci-dessous, puis recommencez quand vous le souhaitez.')
       ])
       : (texteMessage ? h('p', { class: 'resultat-message', text: texteMessage }) : null);
     var phraseSansSeuil = avecSeuil ? null : h('p', {
-      text: 'Ce résultat ne décide pas de la fin du module. Il est terminé dès que les leçons sont vues et le défi fait.'
+      text: 'Ce résultat ne décide pas de la fin du module. Il est terminé dès que les leçons sont vues et l\'évaluation faite.'
     });
 
     var meilleur = avecSeuil ? enregistre.b + ' %' : Math.round(enregistre.b * n / 100) + ' / ' + n;
@@ -1236,7 +1236,7 @@
       enteteLecon(m, index),
       avertissement(),
       h('section', { class: 'carte resultat ' + (avecSeuil ? (reussi ? 'resultat-reussi' : 'resultat-echec') : 'resultat-neutre'), 'aria-labelledby': 'resultat-titre' }, [
-        h('h2', { id: 'resultat-titre', tabindex: '-1', text: 'Ton résultat' }),
+        h('h2', { id: 'resultat-titre', tabindex: '-1', text: 'Votre résultat' }),
         avecSeuil
           ? h('p', { class: 'resultat-score' }, [h('span', { class: 'resultat-valeur', text: enregistre.d + ' %' }),
             h('span', { text: ' : ' + bonnes + ' bonne' + (bonnes > 1 ? 's' : '') + ' réponse' + (bonnes > 1 ? 's' : '') + ' sur ' + n })])
@@ -1247,7 +1247,7 @@
         enregistre.n > 1 ? h('p', { text: dernier
           ? 'Tentative n° ' + enregistre.n + ' : c\'est le résultat de la dernière tentative qui est retenu.'
           : 'Meilleur résultat sur ' + enregistre.n + ' tentatives : ' + meilleur + '.' }) : null,
-        typeof max === 'number' ? h('p', { text: 'Tentatives utilisées : ' + enregistre.n + ' sur ' + max + '.' + (restantes > 0 ? '' : ' Tu ne peux plus recommencer dans ce module.') }) : null,
+        typeof max === 'number' ? h('p', { text: 'Tentatives utilisées : ' + enregistre.n + ' sur ' + max + '.' + (restantes > 0 ? '' : ' Vous ne pouvez plus recommencer dans ce module.') }) : null,
         h('p', null, ['Statut du module : ', UI.badge(st)])
       ]),
       bilanNotions(items),
@@ -1275,7 +1275,7 @@
     return [
       h('h1', { tabindex: '-1', text: 'Session terminée' }),
       etat.session === 'terminee'
-        ? h('p', { class: 'chapo', text: 'Tes résultats ont été transmis à la plateforme. Tu peux maintenant fermer cette fenêtre ou revenir à la plateforme.' })
+        ? h('p', { class: 'chapo', text: 'Vos résultats ont été transmis à la plateforme. Vous pouvez maintenant fermer cette fenêtre ou revenir à la plateforme.' })
         : h('p', { class: 'note note-alerte', text: 'La plateforme n\'a pas confirmé l\'enregistrement. Ferme la fenêtre puis rouvre le module ; si le problème persiste, contacte l\'assistance de la plateforme.' })
     ];
   }
@@ -1395,7 +1395,7 @@
       var note = zone.value.trim();
       if (!note) {
         ev.preventDefault();
-        message.textContent = 'Écris ta remarque avant de l\'envoyer.';
+        message.textContent = 'Écrivez votre remarque avant de l\'envoyer.';
         message.focus();
         return;
       }
@@ -1408,10 +1408,10 @@
     });
     return h('section', { class: 'remarque', 'aria-labelledby': 'remarque-titre' }, [
       h('h2', { id: 'remarque-titre', text: 'Remarque pour le bêta-test' }),
-      h('p', { text: 'Écris ce qui coince, ce qui est trop simple, ou ce qu\'il faudrait changer. Le bouton ouvre un mail déjà rempli, adressé à ' + COURRIEL_REMARQUES + '. Rien ne part tant que tu ne l\'envoies pas depuis ton logiciel de mail.' }),
-      h('p', { text: 'Le mail indique le code de cette page, ton profil et ton avancement, sans les scores.' }),
+      h('p', { text: 'Écris ce qui coince, ce qui est trop simple, ou ce qu\'il faudrait changer. Le bouton ouvre un mail déjà rempli, adressé à ' + COURRIEL_REMARQUES + '. Rien ne part tant que vous ne l\'envoyez pas depuis votre logiciel de mail.' }),
+      h('p', { text: 'Le mail indique le code de cette page, votre profil et votre avancement, sans les scores.' }),
       h('p', { class: 'remarque-code' }, [h('span', { text: 'Code de la page : ' }), h('strong', { text: ctx.code })]),
-      h('label', { for: 'remarque-texte', text: 'Ta remarque' }),
+      h('label', { for: 'remarque-texte', text: 'Votre remarque' }),
       zone,
       h('div', { class: 'actions' }, lien),
       message

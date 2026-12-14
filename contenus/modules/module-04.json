@@ -46,7 +46,7 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Trois demandes arrivent en même temps :\n\n- Noé veut le numéro d'une salle pour une intervention ;\n- Sophie veut la liste des agents du service, avec leurs coordonnées professionnelles ;\n- un collègue veut le tableau des rémunérations individuelles, tenu par Julie.\n\nCes informations n'ont pas la même nature : elles ne demandent pas les mêmes précautions."
+          "texte": "Trois demandes arrivent en même temps :\n\n- le technicien de maintenance veut le numéro d'une salle pour une intervention ;\n- la gestionnaire des salles veut la liste des agents du service, avec leurs coordonnées professionnelles ;\n- un collègue veut le tableau des rémunérations individuelles, tenu par la gestionnaire RH.\n\nCes informations n'ont pas la même nature : elles ne demandent pas les mêmes précautions."
         },
         {
           "type": "tableau",
@@ -172,7 +172,7 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Tu travailles dans un service RH. Un collègue d'un autre service te demande des informations détaillées sur la situation administrative d'un agent.\n\nIl travaille dans la même université : est-ce suffisant pour lui répondre ? **Non.** Travailler dans le même établissement ne donne pas accès à toutes les informations."
+          "texte": "Vous travaillez dans un service RH. Un collègue d'un autre service vous demande des informations détaillées sur la situation administrative d'un agent.\n\nIl travaille dans la même université : est-ce suffisant pour lui répondre ? **Non.** Travailler dans le même établissement ne donne pas accès à toutes les informations."
         },
         {
           "type": "definition",
@@ -184,11 +184,11 @@
           "titre": "Avant de transmettre : trois critères à examiner ensemble",
           "source": {
             "libelle": "Une demande de données",
-            "detail": "« Tu peux m'envoyer… ? »"
+            "detail": "« Pouvez-vous m'envoyer… ? »"
           },
           "flux": "s'examine selon",
           "annonce": "Trois critères à examiner :",
-          "consigne": "Sélectionne un critère pour découvrir la question à se poser.",
+          "consigne": "Sélectionnez un critère pour découvrir la question à se poser.",
           "cibles": [
             {
               "libelle": "Finalité déterminée",
@@ -250,10 +250,10 @@
             },
             {
               "titre": "Demander conseil",
-              "texte": "En cas de doute : ton responsable, le référent métier, le DPO ou le service compétent, selon la procédure interne."
+              "texte": "En cas de doute : votre responsable, le référent métier, le DPO ou le service compétent, selon la procédure interne."
             }
           ],
-          "legende": "Tu n'as pas à mener seul une analyse juridique complexe : demander conseil fait partie du bon réflexe."
+          "legende": "Vous n'avez pas à mener seul une analyse juridique complexe : demander conseil fait partie du bon réflexe."
         },
         {
           "type": "activite",
@@ -262,8 +262,8 @@
         {
           "type": "simulateur",
           "titre": "Puis-je partager cette donnée ?",
-          "consigne": "Quatre demandes fictives. Pour chacune, choisis la conduite à tenir, puis découvre la correction.",
-          "avertissement": "Exercice de sensibilisation, pas un outil de validation : face à une demande réelle, suis les procédures de l'établissement et demande conseil aux personnes compétentes.",
+          "consigne": "Quatre demandes fictives. Pour chacune, choisissez la conduite à tenir, puis découvrez la correction.",
+          "avertissement": "Exercice de sensibilisation, pas un outil de validation : face à une demande réelle, suivez les procédures de l'établissement et demandez conseil aux personnes compétentes.",
           "decisions": [
             {
               "id": "partager",
@@ -333,7 +333,7 @@
               "id": "remunerations",
               "objectif": "os4-4",
               "titre": "Un fichier de rémunérations",
-              "contexte": "Un collègue t'écrit : « Tu peux m'envoyer le fichier des rémunérations de l'équipe ? » Il ne dit pas pourquoi.",
+              "contexte": "Un collègue vous écrit : « Pouvez-vous m'envoyer le fichier des rémunérations de l'équipe ? » Il ne dit pas pourquoi.",
               "demandeur": "Un collègue d'un autre service",
               "finalite": "Non précisée",
               "donnees": "Les rémunérations individuelles des agents, nominatives",
@@ -347,7 +347,7 @@
                 {
                   "id": "b",
                   "decision": "verifier",
-                  "texte": "Lui demander l'objectif de sa demande, et vérifier avec ton responsable s'il peut accéder à ces données.",
+                  "texte": "Lui demander l'objectif de sa demande, et vérifier avec votre responsable s'il peut accéder à ces données.",
                   "feedback": "C'est le bon réflexe : tant que la finalité et le droit d'accès ne sont pas vérifiés, on ne transmet pas."
                 },
                 {
@@ -362,10 +362,10 @@
                 "effets": {
                   "a": {
                     "trace": "Le fichier des rémunérations a été envoyé sans besoin précisé.",
-                    "etat": "Les rémunérations ont quitté le service de Julie."
+                    "etat": "Les rémunérations ont quitté le service RH."
                   },
-                  "b": { "etat": "Les rémunérations restent chez Julie. La demande est à clarifier." },
-                  "c": { "etat": "Les rémunérations restent chez Julie." }
+                  "b": { "etat": "Les rémunérations restent au service RH. La demande est à clarifier." },
+                  "c": { "etat": "Les rémunérations restent au service RH." }
                 }
               },
               "reponse": "b",
@@ -415,7 +415,7 @@
                     "trace": "L'export complet du catalogue, historique des prêts compris, a été envoyé.",
                     "etat": "Des données de lecteurs ont quitté la bibliothèque."
                   },
-                  "b": { "etat": "Seules les références utiles peuvent partir. L'historique des prêts reste chez Karim." },
+                  "b": { "etat": "Seules les références utiles peuvent partir. L'historique des prêts reste à la bibliothèque." },
                   "c": { "etat": "Le catalogue reste à la bibliothèque." }
                 }
               },
@@ -434,7 +434,7 @@
               "id": "sante",
               "objectif": "os4-2",
               "titre": "Des informations médicales",
-              "contexte": "Pour une journée d'intégration, un responsable te demande les informations médicales des étudiants concernés, « pour prévoir les aménagements ».",
+              "contexte": "Pour une journée d'intégration, un responsable vous demande les informations médicales des étudiants concernés, « pour prévoir les aménagements ».",
               "demandeur": "Un responsable de formation",
               "finalite": "Prévoir d'éventuels aménagements",
               "donnees": "Des informations médicales individuelles d'étudiants",
@@ -492,12 +492,12 @@
     {
       "id": "m04-defi",
       "type": "evaluation",
-      "titre": "Le défi du module",
-      "surtitre": "Défi final",
-      "libelleAcces": "Relever le défi",
-      "libelleRecommencer": "Recommencer le défi",
+      "titre": "L'évaluation du module",
+      "surtitre": "Évaluation finale",
+      "libelleAcces": "Commencer l'évaluation",
+      "libelleRecommencer": "Recommencer l'évaluation",
       "presentation": "une-par-une",
-      "introduction": "Quatre situations, une question à la fois. Tu découvres la correction après chaque réponse, et tu peux recommencer le défi autant de fois que tu le souhaites.",
+      "introduction": "Quatre situations, une question à la fois. Vous découvrez la correction après chaque réponse, et vous pouvez recommencer l'évaluation autant de fois que vous le souhaitez.",
       "activites": [
         "m04-q1",
         "m04-q2",
@@ -507,19 +507,19 @@
       "messagesResultat": [
         {
           "min": 100,
-          "texte": "Bravo ! Tu sais qu'il ne faut ni tout partager ni tout bloquer, mais vérifier le besoin, les autorisations et les règles applicables."
+          "texte": "Les notions sont acquises : il ne faut ni tout partager ni tout bloquer, mais vérifier le besoin, les autorisations et les règles applicables."
         },
         {
           "min": 75,
-          "texte": "Très bien. Relis la correction de la question à revoir : elle reprend un réflexe clé du partage responsable."
+          "texte": "Résultat satisfaisant. Relisez la correction de la question à revoir : elle reprend un réflexe clé du partage responsable."
         },
         {
           "min": 50,
-          "texte": "C'est un bon début. Les corrections t'aideront à consolider les notions de donnée personnelle, de finalité et d'habilitation."
+          "texte": "C'est un bon début. Les corrections vous aideront à consolider les notions de donnée personnelle, de finalité et d'habilitation."
         },
         {
           "min": 0,
-          "texte": "Ces notions sont nouvelles pour beaucoup de personnes. Prends le temps de relire les corrections, puis recommence le défi quand tu le souhaites."
+          "texte": "Ces notions sont nouvelles pour beaucoup de personnes. Prenez le temps de relire les corrections, puis recommencez l'évaluation quand vous le souhaitez."
         }
       ]
     }
@@ -532,7 +532,7 @@
         "formative": true,
         "points": 1
       },
-      "consigne": "Pour chaque information, choisis la catégorie qui convient dans le contexte présenté.",
+      "consigne": "Pour chaque information, choisissez la catégorie qui convient dans le contexte présenté.",
       "categories": [
         {
           "id": "n",
@@ -574,7 +574,7 @@
         }
       ],
       "explication": {
-        "correct": "Bravo. Attention : le classement dépend parfois du contexte. Un chiffre portant sur un très petit groupe, croisé avec d'autres informations, peut permettre d'identifier une personne.",
+        "correct": "Réponse correcte. Attention : le classement dépend parfois du contexte. Un chiffre portant sur un très petit groupe, croisé avec d'autres informations, peut permettre d'identifier une personne.",
         "incorrect": "Certaines réponses sont à revoir : les explications ci-dessus précisent la catégorie attendue. Le classement dépend parfois du contexte et des possibilités d'identification."
       }
     },

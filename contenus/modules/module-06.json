@@ -29,26 +29,26 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Sophie doit préparer une liste de bâtiments pour une intervention de Noé. Premier réflexe : « Je crée un nouveau fichier. » C'est rapide… mais l'inventaire de Noé existe peut-être déjà."
+          "texte": "La gestionnaire des salles doit préparer une liste de bâtiments pour une intervention du technicien de maintenance. Premier réflexe : « Je crée un nouveau fichier. » C'est rapide… mais l'inventaire du service patrimoine et maintenance existe peut-être déjà."
         },
         {
           "type": "decision",
           "id": "m06-d1",
-          "consigne": "Sophie a besoin de la liste des bâtiments. Que fait-elle ?",
+          "consigne": "La gestionnaire des salles a besoin de la liste des bâtiments. Que fait-elle ?",
           "donnee": "inventaire-batiments",
           "choix": [
             {
               "id": "a",
               "texte": "Elle crée tout de suite un nouveau fichier.",
-              "implication": "Un tableau de plus vient de naître. Dès la prochaine mise à jour de l'inventaire de Noé, les deux listes divergeront.",
-              "trace": "Nouveau fichier de bâtiments, à côté de l'inventaire de Noé.",
+              "implication": "Un tableau de plus vient de naître. Dès la prochaine mise à jour de l'inventaire du technicien de maintenance, les deux listes divergeront.",
+              "trace": "Nouveau fichier de bâtiments, à côté de l'inventaire du technicien de maintenance.",
               "etat": "La liste existe en deux endroits."
             },
             {
               "id": "b",
-              "texte": "Elle vérifie d'abord si l'inventaire de Noé répond au besoin.",
-              "implication": "La donnée existe déjà. Sophie la cherche avant d'en créer une autre. S'il manque quelque chose, elle le saura.",
-              "etat": "Sophie consulte l'inventaire de Noé. Aucune copie nouvelle."
+              "texte": "Elle vérifie d'abord si l'inventaire du technicien de maintenance répond au besoin.",
+              "implication": "La donnée existe déjà. La gestionnaire des salles la cherche avant d'en créer une autre. S'il manque quelque chose, elle le saura.",
+              "etat": "La gestionnaire des salles consulte l'inventaire du technicien de maintenance. Aucune copie nouvelle."
             }
           ]
         },
@@ -84,20 +84,20 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Tu travailles au service de scolarité. Tu enregistres une inscription : le formulaire demande un code de formation et une date d'inscription. Certaines informations reçues sont ambiguës. Que faire ?"
+          "texte": "Vous travaillez au service de scolarité. Vous enregistrez une inscription : le formulaire demande un code de formation et une date d'inscription. Certaines informations reçues sont ambiguës. Que faire ?"
         },
         {
           "type": "texte",
           "titre": "Six réflexes de saisie",
-          "texte": "- **Respecter les formats** : le format de date prévu par l'application.\n- **Utiliser les valeurs de référence** : le code de formation du référentiel.\n- **Vérifier** : contrôler un identifiant quand une incohérence apparaît.\n- **Ne pas inventer** : pas de date approximative pour remplir un champ obligatoire.\n- **Actualiser, quand cela relève de ta mission** : modifier un statut qui a changé, si la procédure le prévoit.\n- **Signaler** : prévenir l'interlocuteur compétent quand une donnée semble contradictoire."
+          "texte": "- **Respecter les formats** : le format de date prévu par l'application.\n- **Utiliser les valeurs de référence** : le code de formation du référentiel.\n- **Vérifier** : contrôler un identifiant quand une incohérence apparaît.\n- **Ne pas inventer** : pas de date approximative pour remplir un champ obligatoire.\n- **Actualiser, quand cela relève de votre mission** : modifier un statut qui a changé, si la procédure le prévoit.\n- **Signaler** : prévenir l'interlocuteur compétent quand une donnée semble contradictoire."
         },
         {
           "type": "comparateur",
           "titre": "Deux façons de remplir le même formulaire",
-          "consigne": "Sélectionne une valeur du formulaire A, ou une difficulté de la liste, pour comprendre ce qui pose problème. Examine les quatre difficultés.",
+          "consigne": "Sélectionnez une valeur du formulaire A, ou une difficulté de la liste, pour comprendre ce qui pose problème. Examinez les quatre difficultés.",
           "libelles": {
             "avant": "Avant : le formulaire rempli", "difficultes": "Les difficultés à repérer",
-            "aide": "Examine les {n} difficultés pour découvrir le formulaire rempli avec rigueur.",
+            "aide": "Examinez les {n} difficultés pour découvrir le formulaire rempli avec rigueur.",
             "voirApres": "Voir le formulaire rempli avec rigueur", "apres": "Après : une saisie rigoureuse",
             "atouts": "Ce que cette saisie apporte :"
           },
@@ -146,7 +146,7 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Tu tiens un tableau de suivi utilisé par plusieurs collègues, et tu dois le transmettre à un autre service. Trois questions se posent :\n\n- Ces données peuvent-elles être transmises ?\n- Le collègue saura-t-il les comprendre ?\n- Resteront-elles utilisables après ton départ ou ton changement de poste ?"
+          "texte": "Vous tenez un tableau de suivi utilisé par plusieurs collègues, et vous devez le transmettre à un autre service. Trois questions se posent :\n\n- Ces données peuvent-elles être transmises ?\n- Le collègue saura-t-il les comprendre ?\n- Resteront-elles utilisables après votre départ ou votre changement de poste ?"
         },
         {
           "type": "texte",
@@ -161,12 +161,12 @@
         {
           "type": "exemple",
           "titre": "Une précision qui change tout",
-          "texte": "Dans un tableau d'effectifs, indiquer : « étudiants inscrits administrativement au 15 octobre ». Sans cette mention, deux services peuvent comparer des chiffres qui ne mesurent pas la même chose.\n\nTout ne doit pas être documenté par chacun : ce qui est utile dépend des usages, des règles et de ton rôle."
+          "texte": "Dans un tableau d'effectifs, indiquer : « étudiants inscrits administrativement au 15 octobre ». Sans cette mention, deux services peuvent comparer des chiffres qui ne mesurent pas la même chose.\n\nTout ne doit pas être documenté par chacun : ce qui est utile dépend des usages, des règles et de votre rôle."
         },
         {
           "type": "texte",
           "titre": "Signaler, sans forcément tout corriger",
-          "texte": "Une information incohérente, un doublon possible, une donnée manquante, un écart entre deux sources, une procédure peu claire : tu n'as pas à tout corriger toi-même. **Signaler** le problème aux personnes compétentes est souvent la bonne démarche."
+          "texte": "Une information incohérente, un doublon possible, une donnée manquante, un écart entre deux sources, une procédure peu claire : vous n'avez pas à tout corriger vous-même. **Signaler** le problème aux personnes compétentes est souvent la bonne démarche."
         },
         { "type": "activite", "ref": "m06-a3" },
         {
@@ -182,20 +182,20 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Tu es agent administratif. Au fil d'une journée, cinq situations se présentent, dans différents services. Pour chacune, choisis ce que tu fais. Prends ton temps : il n'y a pas de chronomètre, les horaires servent seulement à raconter la journée."
+          "texte": "Vous êtes agent administratif. Au fil d'une journée, cinq situations se présentent, dans différents services. Pour chacune, choisissez ce que vous faites. Prenez votre temps : il n'y a pas de chronomètre, les horaires servent seulement à raconter la journée."
         },
         {
           "type": "simulateur",
           "titre": "Une journée avec les données",
-          "consigne": "Cinq situations, une à la fois. Après chaque choix, découvre l'explication et le réflexe associé.",
-          "avertissement": "Situations fictives, pour s'entraîner. En situation réelle, suis les procédures de ton service et demande conseil en cas de doute.",
+          "consigne": "Cinq situations, une à la fois. Après chaque choix, découvrez l'explication et le réflexe associé.",
+          "avertissement": "Situations fictives, pour s'entraîner. En situation réelle, suivez les procédures de votre service et demandez conseil en cas de doute.",
           "bilanReflexes": true,
           "libelles": {
             "etiquette": "Simulation", "icone": "📅", "iconeCarte": "",
-            "question": "Que fais-tu ?",
+            "question": "Que faites-vous ?",
             "juste": "Bon réflexe", "faux": "À revoir",
-            "choixJuste": "✓ Ton choix, bon réflexe", "choixAttendu": "→ Réponse attendue", "choixFaux": "✗ Ton choix, à revoir",
-            "attendu": "Réponse attendue", "manque": "Choisis une réponse avant de valider.",
+            "choixJuste": "✓ Votre choix, bon réflexe", "choixAttendu": "→ Réponse attendue", "choixFaux": "✗ Votre choix, à revoir",
+            "attendu": "Réponse attendue", "manque": "Choisissez une réponse avant de valider.",
             "valider": "Valider mon choix", "reflexe": "Réflexe associé",
             "bilan": "bon réflexe|bons réflexes", "recommencer": "Recommencer la journée", "revoir": "Revoir les situations"
           },
@@ -205,7 +205,7 @@
               "heure": "9 h",
               "objectif": "os6-1",
               "titre": "Un nouveau tableau à créer",
-              "contexte": "Sophie doit préparer une liste de bâtiments pour une intervention de Noé. Un collègue t'indique que son inventaire existe déjà.",
+              "contexte": "La gestionnaire des salles doit préparer une liste de bâtiments pour une intervention du technicien de maintenance. Un collègue vous indique que l'inventaire du technicien existe déjà.",
               "fiche": [{ "libelle": "Service", "valeur": "Patrimoine et maintenance" }],
               "choix": [
                 { "id": "a", "texte": "Je crée immédiatement une nouvelle liste, sans consulter l'inventaire.", "feedback": "Une liste de plus, qui risque de diverger de l'inventaire dès la prochaine mise à jour." },
@@ -215,8 +215,8 @@
               "carnet": {
                 "donnee": "inventaire-batiments",
                 "effets": {
-                  "a": { "trace": "Une nouvelle liste de bâtiments a été créée, sans consulter l'inventaire de Noé.", "etat": "La liste existe en deux endroits." },
-                  "b": { "etat": "L'inventaire de Noé a été consulté avant de créer quoi que ce soit." },
+                  "a": { "trace": "Une nouvelle liste de bâtiments a été créée, sans consulter l'inventaire du technicien de maintenance.", "etat": "La liste existe en deux endroits." },
+                  "b": { "etat": "L'inventaire du technicien de maintenance a été consulté avant de créer quoi que ce soit." },
                   "c": { "trace": "Un ancien tableau personnel a été repris, sans date de mise à jour.", "etat": "La liste utilisée n'est peut-être plus celle de l'inventaire." }
                 }
               },
@@ -231,7 +231,7 @@
               "heure": "10 h",
               "objectif": "os6-4",
               "titre": "Une information contradictoire",
-              "contexte": "Tu prépares une liste d'agents. Le dossier de Julie et le fichier de Sophie ne donnent pas la même affectation pour Camille.",
+              "contexte": "Vous préparez une liste d'agents. Le dossier de la gestionnaire RH et le fichier de la gestionnaire des salles ne donnent pas la même affectation pour un nouvel agent.",
               "fiche": [{ "libelle": "Service", "valeur": "Ressources humaines" }],
               "choix": [
                 { "id": "a", "texte": "Je choisis l'affectation qui semble la plus probable.", "feedback": "Une supposition peut devenir une erreur, puis être reprise par d'autres." },
@@ -241,9 +241,9 @@
               "carnet": {
                 "donnee": "arrivee-camille",
                 "effets": {
-                  "a": { "trace": "Une affectation supposée a été choisie pour Camille.", "etat": "L'affectation de Camille n'a pas été vérifiée à la source." },
-                  "b": { "etat": "L'affectation de Camille a été vérifiée auprès de Julie." },
-                  "c": { "trace": "Les deux affectations de Camille ont été conservées, sans signalement.", "etat": "L'écart reste, chacun le redécouvrira." }
+                  "a": { "trace": "Une affectation supposée a été choisie pour le nouvel agent.", "etat": "L'affectation du nouvel agent n'a pas été vérifiée à la source." },
+                  "b": { "etat": "L'affectation du nouvel agent a été vérifiée auprès de la gestionnaire RH." },
+                  "c": { "trace": "Les deux affectations du nouvel agent ont été conservées, sans signalement.", "etat": "L'écart reste, chacun le redécouvrira." }
                 }
               },
               "reponse": "b",
@@ -257,7 +257,7 @@
               "heure": "11 h",
               "objectif": "os6-3",
               "titre": "Une date manquante",
-              "contexte": "Tu dois enregistrer la date de l'intervention de Noé sur la chaudière. Elle ne figure pas dans le document transmis.",
+              "contexte": "Vous devez enregistrer la date de l'intervention du technicien de maintenance sur la chaudière. Elle ne figure pas dans le document transmis.",
               "fiche": [{ "libelle": "Service", "valeur": "Maintenance des équipements" }],
               "choix": [
                 { "id": "a", "texte": "Je renseigne une date approximative.", "feedback": "Une date approximative sera lue comme exacte, par exemple pour planifier la prochaine intervention." },
@@ -267,9 +267,9 @@
               "carnet": {
                 "donnee": "intervention",
                 "effets": {
-                  "a": { "trace": "Une date approximative a été notée pour l'intervention de Noé.", "etat": "La date sera lue comme exacte." },
+                  "a": { "trace": "Une date approximative a été notée pour l'intervention du technicien de maintenance.", "etat": "La date sera lue comme exacte." },
                   "b": { "trace": "La date d'un équipement voisin a été copiée.", "etat": "L'historique de l'équipement est faux." },
-                  "c": { "etat": "La date de Noé manque, et c'est signalé. Elle n'a pas été inventée." }
+                  "c": { "etat": "La date de l'intervention manque, et c'est signalé. Elle n'a pas été inventée." }
                 }
               },
               "reponse": "c",
@@ -309,19 +309,19 @@
               "heure": "16 h",
               "objectif": "os6-6",
               "titre": "Un tableau à transmettre",
-              "contexte": "Tu transmets un tableau des effectifs étudiants par formation. Les chiffres sont justes, mais rien n'indique la date de référence ni la façon dont ils ont été calculés.",
+              "contexte": "Vous transmettez un tableau des effectifs étudiants par formation. Les chiffres sont justes, mais rien n'indique la date de référence ni la façon dont ils ont été calculés.",
               "fiche": [{ "libelle": "Service", "valeur": "Scolarité, pour le service finances et pilotage" }],
               "choix": [
                 { "id": "a", "texte": "Je transmets sans précision : les chiffres suffisent.", "feedback": "Sans date ni périmètre, le destinataire peut les comparer à des chiffres calculés autrement." },
                 { "id": "b", "texte": "J'ajoute ce qu'il faut pour les interpréter, notamment la date et le périmètre du calcul.", "feedback": "Oui : deux lignes suffisent souvent à éviter un contresens." },
-                { "id": "c", "texte": "Je supprime les intitulés de colonnes pour alléger le fichier.", "feedback": "Sans intitulés, le tableau devient illisible pour tout autre que toi." }
+                { "id": "c", "texte": "Je supprime les intitulés de colonnes pour alléger le fichier.", "feedback": "Sans intitulés, le tableau devient illisible pour tout autre que vous." }
               ],
               "carnet": {
                 "donnee": "effectifs-etudiants",
                 "effets": {
                   "a": { "trace": "Le tableau des effectifs est parti sans date ni périmètre.", "etat": "Le chiffre peut être comparé à un autre, calculé autrement." },
                   "b": { "etat": "La date et le périmètre accompagnent les effectifs." },
-                  "c": { "trace": "Les intitulés de colonnes ont été retirés.", "etat": "Le tableau n'est plus compréhensible sans toi." }
+                  "c": { "trace": "Les intitulés de colonnes ont été retirés.", "etat": "Le tableau n'est plus compréhensible sans vous." }
                 }
               },
               "reponse": "b",
@@ -331,7 +331,7 @@
               }
             }
           ],
-          "conclusion": "Cinq situations, cinq réflexes simples. Aucun ne demande d'outil complexe : ils s'adaptent à ton métier et aux règles de l'établissement. Et en cas de doute, demander conseil fait aussi partie des bons réflexes."
+          "conclusion": "Cinq situations, cinq réflexes simples. Aucun ne demande d'outil complexe : ils s'adaptent à votre métier et aux règles de l'établissement. Et en cas de doute, demander conseil fait aussi partie des bons réflexes."
         },
         { "type": "fiche" },
         {
@@ -343,18 +343,18 @@
     {
       "id": "m06-defi",
       "type": "evaluation",
-      "titre": "Le défi du module",
-      "surtitre": "Défi final",
-      "libelleAcces": "Relever le défi",
-      "libelleRecommencer": "Recommencer le défi",
+      "titre": "L'évaluation du module",
+      "surtitre": "Évaluation finale",
+      "libelleAcces": "Commencer l'évaluation",
+      "libelleRecommencer": "Recommencer l'évaluation",
       "presentation": "une-par-une",
-      "introduction": "Cinq questions, une à la fois. Tu découvres la correction après chaque réponse, et tu peux recommencer le défi autant de fois que tu le souhaites.",
+      "introduction": "Cinq questions, une à la fois. Vous découvrez la correction après chaque réponse, et vous pouvez recommencer l'évaluation autant de fois que vous le souhaitez.",
       "activites": ["m06-q1", "m06-q2", "m06-q3", "m06-q4", "m06-q5"],
       "messagesResultat": [
-        { "min": 100, "texte": "Bravo ! Tu as les bons réflexes pour rechercher, vérifier, respecter les règles, partager et documenter." },
-        { "min": 80, "texte": "Très bien. Relis la correction de la question à revoir : elle correspond à l'un des cinq réflexes." },
-        { "min": 60, "texte": "C'est un bon début. Les corrections et la fiche mémo t'aideront à fixer les réflexes à revoir." },
-        { "min": 0, "texte": "Ces réflexes s'acquièrent avec la pratique. Relis les corrections, garde la fiche mémo sous la main, puis recommence le défi quand tu le souhaites." }
+        { "min": 100, "texte": "Toutes les réponses sont correctes. Vous maîtrisez les réflexes pour rechercher, vérifier, respecter les règles, partager et documenter." },
+        { "min": 80, "texte": "Résultat satisfaisant. Relisez la correction de la question à revoir : elle correspond à l'un des cinq réflexes." },
+        { "min": 60, "texte": "Résultat encourageant. Les corrections et la fiche mémo vous aideront à fixer les réflexes à revoir." },
+        { "min": 0, "texte": "Ces réflexes s'acquièrent avec la pratique. Relisez les corrections, gardez la fiche mémo sous la main, puis recommencez l'évaluation quand vous le souhaitez." }
       ]
     }
   ],
@@ -363,10 +363,10 @@
       "type": "choix-unique",
       "objectif": "os6-2",
       "notation": { "formative": true, "points": 1 },
-      "consigne": "Tu dois préparer un tableau d'effectifs. Un collègue t'indique qu'une source institutionnelle existe déjà. Quelle démarche privilégier ?",
+      "consigne": "Vous devez préparer un tableau d'effectifs. Un collègue vous indique qu'une source institutionnelle existe déjà. Quelle démarche privilégier ?",
       "choix": [
-        { "id": "a", "texte": "Créer immédiatement ton propre fichier, sans vérifier.", "feedback": "Un fichier de plus, qui risque de s'écarter de la source institutionnelle." },
-        { "id": "b", "texte": "Vérifier si la source existante répond à ton besoin et si tu es autorisé à l'utiliser.", "feedback": "C'est le bon réflexe." },
+        { "id": "a", "texte": "Créer immédiatement votre propre fichier, sans vérifier.", "feedback": "Un fichier de plus, qui risque de s'écarter de la source institutionnelle." },
+        { "id": "b", "texte": "Vérifier si la source existante répond à votre besoin et si vous êtes autorisé à l'utiliser.", "feedback": "C'est le bon réflexe." },
         { "id": "c", "texte": "Copier plusieurs anciens tableaux et choisir le plus complet.", "feedback": "Le plus complet n'est pas forcément le plus juste, ni le plus récent." }
       ],
       "reponse": "b",
@@ -379,10 +379,10 @@
       "type": "choix-unique",
       "objectif": "os6-7",
       "notation": { "formative": true, "points": 1 },
-      "consigne": "Un formulaire demande une date, mais le document source contient une information contradictoire. Que fais-tu ?",
+      "consigne": "Un formulaire demande une date, mais le document source contient une information contradictoire. Que faites-vous ?",
       "choix": [
         { "id": "a", "texte": "Je saisis la date qui paraît la plus vraisemblable.", "feedback": "Une date « vraisemblable » sera ensuite considérée comme exacte." },
-        { "id": "b", "texte": "Je vérifie la source ou je signale l'incohérence selon la procédure prévue.", "feedback": "C'est ta contribution à la qualité : vérifier ou signaler." },
+        { "id": "b", "texte": "Je vérifie la source ou je signale l'incohérence selon la procédure prévue.", "feedback": "C'est votre contribution à la qualité : vérifier ou signaler." },
         { "id": "c", "texte": "Je copie la date d'un autre dossier.", "feedback": "La date d'un autre dossier n'a aucune raison d'être la bonne." }
       ],
       "reponse": "b",
@@ -395,10 +395,10 @@
       "type": "choix-unique",
       "objectif": "os6-6",
       "notation": { "formative": true, "points": 1 },
-      "consigne": "Tu transmets un tableau d'effectifs à un service autorisé. Quelle information complémentaire peut faciliter son interprétation ?",
+      "consigne": "Vous transmettez un tableau d'effectifs à un service autorisé. Quelle information complémentaire peut faciliter son interprétation ?",
       "choix": [
         { "id": "a", "texte": "La date de référence et la définition des effectifs comptabilisés.", "feedback": "Exactement : ce sont des métadonnées utiles." },
-        { "id": "b", "texte": "Le nombre de fois où tu as ouvert le tableur.", "feedback": "Cette information n'aide pas à comprendre les chiffres." },
+        { "id": "b", "texte": "Le nombre de fois où vous avez ouvert le tableur.", "feedback": "Cette information n'aide pas à comprendre les chiffres." },
         { "id": "c", "texte": "La couleur préférée de la personne qui a créé le tableau.", "feedback": "Cette information n'aide pas à comprendre les chiffres." }
       ],
       "reponse": "a",
@@ -427,7 +427,7 @@
       "type": "choix-unique",
       "objectif": "os6-4",
       "notation": { "formative": false, "points": 1 },
-      "consigne": "Une information te semble incorrecte. Que fais-tu ?",
+      "consigne": "Une information vous semble incorrecte. Que faites-vous ?",
       "choix": [
         { "id": "a", "texte": "Je la modifie au hasard." },
         { "id": "b", "texte": "Je la vérifie ou je signale l'anomalie selon la procédure prévue." },
@@ -497,7 +497,7 @@
   ],
   "fiche": {
     "titre": "Les 5 réflexes pour bien gérer les données",
-    "introduction": "Bien gérer les données ne demande pas de maîtriser des outils complexes : cela commence par des réflexes simples, adaptés à ton métier et aux règles de l'établissement.",
+    "introduction": "Bien gérer les données ne demande pas de maîtriser des outils complexes : cela commence par des réflexes simples, adaptés à votre métier et aux règles de l'établissement.",
     "reflexes": [
       { "icone": "🔎", "titre": "1. Rechercher", "texte": "Avant de créer une donnée ou un fichier, je vérifie ce qui existe déjà.", "question": "Cette information existe-t-elle déjà dans une source appropriée ?" },
       { "icone": "✔", "titre": "2. Vérifier", "texte": "Je contrôle les informations nécessaires et j'utilise les sources appropriées.", "question": "Ma source est-elle fiable et à jour ?" },

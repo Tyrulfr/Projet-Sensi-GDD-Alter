@@ -40,7 +40,7 @@
   var dimensions = [
     {
       id: 'up',
-      titre: 'Utilité pour ton travail',
+      titre: 'Utilité pour votre travail',
       source: 'ESEL, utilité perçue',
       echelle: ESEL,
       lecture: 'Plus la moyenne est haute, plus la formation est jugée utile pour le travail.',
@@ -77,10 +77,10 @@
     },
     {
       id: 'int',
-      titre: 'Suite que tu donnerais',
+      titre: 'Suite que vous donneriez',
       source: 'ESEL, intentionnalité',
       echelle: ESEL,
-      lecture: 'Plus la moyenne est haute, plus tu envisages de recourir à nouveau à ce type de formation ou de le recommander.',
+      lecture: 'Plus la moyenne est haute, plus vous envisagez de recourir à nouveau à ce type de formation ou de le recommander.',
       items: [
         { id: 'esel-int-14', origine: 'ESEL-INT4', enonce: 'Si j\'ai besoin de me former pour développer mes compétences professionnelles, j\'ai l\'intention d\'avoir à nouveau recours à un dispositif semblable à cette formation si cela m\'est possible.' },
         { id: 'esel-int-15', origine: 'ESEL-INT6', enonce: 'J\'ai l\'intention de suivre d\'autres formations via une formation en ligne chaque fois que cela me sera possible.' },

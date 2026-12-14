@@ -135,33 +135,33 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "L'affectation de Camille n'est pas la même chez Julie et dans le fichier de Sophie. Noé, de son côté, a peut-être une autre date pour la salle.\n\nUn agent constate l'écart. Quelqu'un doit décider comment le traiter. Un référent aide à comprendre la donnée. Une équipe technique intervient si l'application est en cause.\n\nQui agit ? Cela dépend des rôles et des procédures définis."
+          "texte": "L'affectation d'un nouvel agent n'est pas la même dans le dossier de la gestionnaire RH et dans le fichier de la gestionnaire des salles. Le technicien de maintenance, de son côté, a peut-être une autre date pour la salle.\n\nUn agent constate l'écart. Quelqu'un doit décider comment le traiter. Un référent aide à comprendre la donnée. Une équipe technique intervient si l'application est en cause.\n\nQui agit ? Cela dépend des rôles et des procédures définis."
         },
         {
           "type": "decision",
           "id": "m05-d1",
-          "consigne": "L'affectation de Camille diverge. Que fais-tu ?",
+          "consigne": "L'affectation du nouvel agent diverge. Que faites-vous ?",
           "donnee": "arrivee-camille",
           "choix": [
             {
               "id": "a",
-              "texte": "Je corrige le fichier de Sophie moi-même, sans prévenir Julie.",
-              "implication": "Le bureau semble juste. Le dossier de Julie, qui fait référence, porte encore l'erreur. Elle reviendra au prochain envoi.",
-              "trace": "Fichier de Sophie corrigé sans revenir au dossier de Julie.",
-              "etat": "L'écart est masqué dans une copie. Le dossier de Julie est encore faux."
+              "texte": "Je corrige le fichier de la gestionnaire des salles moi-même, sans prévenir la gestionnaire RH.",
+              "implication": "Le bureau semble juste. Le dossier RH, qui fait référence, porte encore l'erreur. Elle reviendra au prochain envoi.",
+              "trace": "Fichier de la gestionnaire des salles corrigé sans revenir au dossier RH.",
+              "etat": "L'écart est masqué dans une copie. Le dossier RH est encore faux."
             },
             {
               "id": "b",
-              "texte": "Je signale l'écart à Julie, qui tient le dossier agent.",
-              "implication": "Sophie a constaté. Julie peut corriger à la source. Les autres copies pourront ensuite être reprises.",
-              "etat": "Sophie a signalé l'écart. La correction appartient au dossier tenu par Julie."
+              "texte": "Je signale l'écart à la gestionnaire RH, qui tient le dossier agent.",
+              "implication": "La gestionnaire des salles a constaté. La gestionnaire RH peut corriger à la source. Les autres copies pourront ensuite être reprises.",
+              "etat": "La gestionnaire des salles a signalé l'écart. La correction appartient au dossier tenu par la gestionnaire RH."
             },
             {
               "id": "c",
-              "texte": "Je demande à Noé de modifier la date d'intervention.",
-              "implication": "Noé tient les interventions, pas les affectations. La donnée de Camille ne sera pas corrigée au bon endroit.",
-              "trace": "La correction a été demandée à Noé, qui ne tient pas le dossier agent.",
-              "etat": "La mauvaise personne a été sollicitée. L'affectation de Camille est encore fausse."
+              "texte": "Je demande au technicien de maintenance de modifier la date d'intervention.",
+              "implication": "Le technicien de maintenance tient les interventions, pas les affectations. La donnée du nouvel agent ne sera pas corrigée au bon endroit.",
+              "trace": "La correction a été demandée au technicien de maintenance, qui ne tient pas le dossier agent.",
+              "etat": "La mauvaise personne a été sollicitée. L'affectation du nouvel agent est encore fausse."
             }
           ]
         },
@@ -174,7 +174,7 @@
           },
           "flux": "mobilisent des rôles complémentaires",
           "annonce": "Cinq familles de rôles, présentées au même niveau :",
-          "consigne": "Sélectionne une famille de rôles pour découvrir sa contribution.",
+          "consigne": "Sélectionnez une famille de rôles pour découvrir sa contribution.",
           "cibles": [
             {
               "libelle": "Décider et coordonner",
@@ -221,7 +221,7 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Tu travailles dans un service administratif. Tu ne participes pas forcément aux décisions stratégiques, tu ne définis pas les règles de gestion des données et tu n'es pas informaticien.\n\nCela veut-il dire que tu n'as aucun rôle à jouer ? **Non.**"
+          "texte": "Vous travaillez dans un service administratif. Vous ne participez pas forcément aux décisions stratégiques, vous ne définissez pas les règles de gestion des données et vous n'êtes pas informaticien.\n\nCela veut-il dire que vous n'avez aucun rôle à jouer ? **Non.**"
         },
         {
           "type": "memo",
@@ -260,8 +260,8 @@
         {
           "type": "simulateur",
           "titre": "Qui fait quoi avec les données ?",
-          "consigne": "Cinq situations : pour chacune, choisis qui intervient principalement, puis découvre le rôle de chacun.",
-          "avertissement": "Rôles génériques, pour la réflexion : ils ne décrivent pas l'organisation officielle de l'université. En situation réelle, suis les procédures de ton service.",
+          "consigne": "Cinq situations : pour chacune, choisissez qui intervient principalement, puis découvrez le rôle de chacun.",
+          "avertissement": "Rôles génériques, pour la réflexion : ils ne décrivent pas l'organisation officielle de l'université. En situation réelle, suivez les procédures de votre service.",
           "libelles": {
             "etiquette": "Jeu des rôles",
             "icone": "👥",
@@ -273,7 +273,7 @@
             "choixAttendu": "→ Réponse attendue",
             "choixFaux": "✗ Ta réponse, à revoir",
             "attendu": "Réponse attendue",
-            "manque": "Choisis une réponse avant de valider.",
+            "manque": "Choisissez une réponse avant de valider.",
             "valider": "Valider ma réponse",
             "reflexe": "À retenir",
             "bilan": "bonne réponse|bonnes réponses",
@@ -332,7 +332,7 @@
               "id": "application",
               "objectif": "os5-6",
               "titre": "Appliquer une règle",
-              "contexte": "Une procédure prévoit d'écrire les dates au format AAAA-MM-JJ. Tu saisis une date.",
+              "contexte": "Une procédure prévoit d'écrire les dates au format AAAA-MM-JJ. Vous saisissez une date.",
               "fiche": [
                 {
                   "libelle": "Étape",
@@ -342,7 +342,7 @@
               "choix": [
                 {
                   "id": "a",
-                  "texte": "Toi, l'agent chargé de la saisie : tu appliques le format prévu.",
+                  "texte": "Vous, l'agent chargé de la saisie : vous appliquez le format prévu.",
                   "feedback": "Oui : la règle existe, l'appliquer fait partie de la saisie."
                 },
                 {
@@ -358,7 +358,7 @@
               ],
               "reponse": "a",
               "correction": {
-                "pourquoi": "La gouvernance a fixé la règle ; la gestion opérationnelle l'applique. Ici, c'est toi qui agis.",
+                "pourquoi": "La gouvernance a fixé la règle ; la gestion opérationnelle l'applique. Ici, c'est vous qui agissez.",
                 "roles": [
                   {
                     "role": "Agent",
@@ -524,12 +524,12 @@
     {
       "id": "m05-defi",
       "type": "evaluation",
-      "titre": "Le défi du module",
-      "surtitre": "Défi final",
-      "libelleAcces": "Relever le défi",
-      "libelleRecommencer": "Recommencer le défi",
+      "titre": "L'évaluation du module",
+      "surtitre": "Évaluation finale",
+      "libelleAcces": "Commencer l'évaluation",
+      "libelleRecommencer": "Recommencer l'évaluation",
       "presentation": "une-par-une",
-      "introduction": "Quatre questions, une à la fois. Tu découvres la correction après chaque réponse, et tu peux recommencer le défi autant de fois que tu le souhaites.",
+      "introduction": "Quatre questions, une à la fois. Vous découvrez la correction après chaque réponse, et vous pouvez recommencer l'évaluation autant de fois que vous le souhaitez.",
       "activites": [
         "m05-q1",
         "m05-q2",
@@ -539,19 +539,19 @@
       "messagesResultat": [
         {
           "min": 100,
-          "texte": "Bravo ! Tu as compris que la gouvernance est une organisation collective, et que tu y contribues à ton niveau."
+          "texte": "Les notions sont acquises : la gouvernance est une organisation collective, et chaque agent y contribue à son niveau."
         },
         {
           "min": 75,
-          "texte": "Très bien. Relis la correction de la question à revoir : elle reprend une idée clé du module."
+          "texte": "Résultat satisfaisant. Relisez la correction de la question à revoir : elle reprend une idée clé du module."
         },
         {
           "min": 50,
-          "texte": "C'est un bon début. Les corrections t'aideront à distinguer gouvernance et gestion, et à repérer le rôle de chacun."
+          "texte": "C'est un bon début. Les corrections vous aideront à distinguer gouvernance et gestion, et à repérer le rôle de chacun."
         },
         {
           "min": 0,
-          "texte": "Ces notions sont nouvelles pour beaucoup de personnes. Prends le temps de relire les corrections, puis recommence le défi quand tu le souhaites."
+          "texte": "Ces notions sont nouvelles pour beaucoup de personnes. Prenez le temps de relire les corrections, puis recommencez l'évaluation quand vous le souhaitez."
         }
       ]
     }
@@ -595,7 +595,7 @@
         "formative": true,
         "points": 1
       },
-      "consigne": "Gouvernance ou gestion opérationnelle ? Pour chaque action, choisis le niveau principalement concerné.",
+      "consigne": "Gouvernance ou gestion opérationnelle ? Pour chaque action, choisissez le niveau principalement concerné.",
       "categories": [
         {
           "id": "g",
@@ -645,7 +645,7 @@
         }
       ],
       "explication": {
-        "correct": "Bravo. La gouvernance organise le cadre commun ; la gestion opérationnelle correspond à son application quotidienne. Les deux sont nécessaires, et certaines actions se situent à l'interface.",
+        "correct": "Réponse correcte. La gouvernance organise le cadre commun ; la gestion opérationnelle correspond à son application quotidienne. Les deux sont nécessaires, et certaines actions se situent à l'interface.",
         "incorrect": "Certaines réponses sont à revoir : les explications ci-dessus précisent le niveau principalement concerné. La gouvernance organise le cadre commun ; la gestion opérationnelle l'applique au quotidien. La frontière n'est pas toujours nette."
       }
     },

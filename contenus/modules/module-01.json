@@ -4,7 +4,7 @@
   "titre": "La donnée dans mon quotidien",
   "duree": 12,
   "statutContenu": "proposition - à valider",
-  "objectif": "Reconnaître les données manipulées dans tes activités professionnelles.",
+  "objectif": "Reconnaître les données manipulées dans vos activités professionnelles.",
   "objectifsSpecifiques": [
     { "id": "os1-1", "texte": "Distinguer une donnée d'une information." },
     { "id": "os1-2", "texte": "Reconnaître une donnée personnelle et une donnée métier." },
@@ -36,7 +36,7 @@
           "groupes": {
             "conclusion": {
               "src": "medias/m01/conclusion.mp4",
-              "titre": "Ce que tu viens de manipuler, les définitions, et la même logique dans tous les services"
+              "titre": "Ce que vous venez de manipuler, les définitions, et la même logique dans tous les services"
             }
           }
         }
@@ -44,25 +44,25 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Lundi matin. Julie, au service des ressources humaines, te transmet un fichier : les noms, prénoms et affectations des agents. Parmi eux, Karim à la bibliothèque, Noé à la maintenance, Sophie à la gestion des salles. Tu dois préparer la liste des agents par service pour organiser une réunion."
+          "texte": "Lundi matin. La gestionnaire RH vous transmet un fichier : les noms, prénoms et affectations des agents. On y trouve par exemple les lignes « Karim, bibliothèque », « Noé, maintenance » et « Sophie, gestion des salles ». Vous devez préparer la liste des agents par service pour organiser une réunion."
         },
         {
           "type": "decision",
           "id": "m01-d1",
-          "consigne": "Pour préparer la liste des agents par service, que fais-tu ?",
+          "consigne": "Pour préparer la liste des agents par service, que faites-vous ?",
           "donnee": "affectations",
           "choix": [
             {
               "id": "a",
-              "texte": "J'organise les données du fichier que Julie m'a transmis.",
+              "texte": "J'organise les données du fichier que la gestionnaire RH m'a transmis.",
               "pertinence": "bonne",
-              "implication": "Tu t'appuies sur la donnée créée par Julie. Elle reste à un seul endroit, et Sophie peut s'en servir pour la réunion.",
-              "etat": "Tu t'appuies sur le fichier de Julie. Pas de copie en plus.",
+              "implication": "Vous vous appuyez sur la donnée créée par les ressources humaines. Elle reste à un seul endroit, et la gestionnaire des salles peut s'en servir pour la réunion.",
+              "etat": "Vous vous appuyez sur le fichier des ressources humaines. Pas de copie en plus.",
               "schema": {
                 "sens": "convergence",
                 "titre": "Une seule liste",
                 "branches": [
-                  { "libelle": "Fichier de Julie", "valeur": "Affectations" },
+                  { "libelle": "Fichier RH", "valeur": "Affectations" },
                   { "libelle": "Liste de la réunion", "valeur": "Les mêmes" }
                 ]
               }
@@ -71,14 +71,14 @@
               "id": "b",
               "texte": "Je recopie les noms dans un tableau personnel.",
               "pertinence": "moyenne",
-              "implication": "Une seconde copie apparaît sur ton bureau. Elle n'est pas reliée au fichier de Julie : si une affectation change, ton tableau ne le saura pas.",
-              "trace": "Ton tableau des agents, copie non reliée au fichier de Julie.",
+              "implication": "Une seconde copie apparaît sur votre poste. Elle n'est pas reliée au fichier des ressources humaines : si une affectation change, votre tableau ne le saura pas.",
+              "trace": "Votre tableau des agents, copie non reliée au fichier des ressources humaines.",
               "etat": "La même liste existe en deux endroits.",
               "schema": {
                 "sens": "divergence",
                 "titre": "Deux listes s'écartent",
                 "branches": [
-                  { "libelle": "Fichier de Julie", "valeur": "Affectations" },
+                  { "libelle": "Fichier RH", "valeur": "Affectations" },
                   { "libelle": "Tableau personnel", "valeur": "Copie non reliée" }
                 ]
               }
@@ -88,8 +88,8 @@
         {
           "type": "visuel",
           "groupeVideo": "conclusion",
-          "titre": "Ce que tu viens de manipuler",
-          "chapo": "Tu as utilisé des données. Une fois organisées, elles deviennent une information utile.",
+          "titre": "Ce que vous venez de manipuler",
+          "chapo": "Vous avez utilisé des données. Une fois organisées, elles deviennent une information utile.",
           "etapes": [
             {
               "titre": "Données",
@@ -164,7 +164,7 @@
         { "type": "activite", "ref": "m01-a1" },
         {
           "type": "aretenir",
-          "texte": "**Une donnée est un élément brut enregistré.** **Une information naît quand on interprète des données pour répondre à une question.** Ton travail quotidien produit et utilise les deux."
+          "texte": "**Une donnée est un élément brut enregistré.** **Une information naît quand on interprète des données pour répondre à une question.** Votre travail quotidien produit et utilise les deux."
         }
       ]
     },
@@ -175,12 +175,12 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "À la bibliothèque, Karim prépare les relances pour les ouvrages en retard. Son tableau contient le titre des livres, la date de retour prévue… mais aussi le nom et l'adresse électronique des lecteurs. L'un d'eux est un agent dont Julie a déjà enregistré l'identité."
+          "texte": "À la bibliothèque, le bibliothécaire prépare les relances pour les ouvrages en retard. Son tableau contient le titre des livres, la date de retour prévue… mais aussi le nom et l'adresse électronique des lecteurs. L'un d'eux est un agent dont la gestionnaire RH a déjà enregistré l'identité."
         },
         {
           "type": "decision",
           "id": "m01-d2",
-          "consigne": "Karim prépare une relance. Qu'est-ce qui part dans le message ?",
+          "consigne": "Le bibliothécaire prépare une relance. Qu'est-ce qui part dans le message ?",
           "donnee": "pret",
           "choix": [
             {
@@ -267,12 +267,12 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Noé est passé sur la chaudière du bâtiment C. Sophie doit savoir quand elle a été révisée, pour dire si la salle est utilisable. Elle trouve une date dans un tableur partagé, une autre dans un courriel, et une troisième dans le logiciel de suivi des interventions. Laquelle croire ?"
+          "texte": "Le technicien de maintenance est passé sur la chaudière du bâtiment C. La gestionnaire des salles doit savoir quand elle a été révisée, pour dire si la salle est utilisable. Elle trouve une date dans un tableur partagé, une autre dans un courriel, et une troisième dans le logiciel de suivi des interventions. Laquelle croire ?"
         },
         {
           "type": "decision",
           "id": "m01-d3",
-          "consigne": "Sophie te demande quoi noter pour la chaudière. Que fais-tu ?",
+          "consigne": "La gestionnaire des salles vous demande quoi noter pour la chaudière. Que faites-vous ?",
           "donnee": "intervention",
           "choix": [
             {
@@ -281,20 +281,20 @@
               "pertinence": "faible",
               "implication": "Le courriel fige une date à un instant donné. Elle peut déjà être fausse, et une quatrième copie vient de naître.",
               "trace": "Date du courriel recopiée pour la chaudière du bâtiment C.",
-              "etat": "La date est douteuse : elle ne vient pas de l'outil de Noé."
+              "etat": "La date est douteuse : elle ne vient pas de l'outil du technicien de maintenance."
             },
             {
               "id": "b",
               "texte": "Je retiens la date du logiciel de suivi des interventions.",
               "pertinence": "bonne",
-              "implication": "C'est l'outil où Noé enregistre ses passages. Sophie s'appuie sur cette source, et peut signaler l'écart des autres copies.",
-              "etat": "La date retenue est celle du logiciel de suivi, tenu par Noé."
+              "implication": "C'est l'outil où le technicien de maintenance enregistre ses passages. La gestionnaire des salles s'appuie sur cette source, et peut signaler l'écart des autres copies.",
+              "etat": "La date retenue est celle du logiciel de suivi, tenu par le service de maintenance."
             },
             {
               "id": "c",
               "texte": "Je laisse le champ vide et je signale que trois dates circulent.",
               "pertinence": "moyenne",
-              "implication": "Rien n'est inventé. L'écart reste visible, le temps que Noé confirme la date qui fait référence.",
+              "implication": "Rien n'est inventé. L'écart reste visible, le temps que le technicien de maintenance confirme la date qui fait référence.",
               "etat": "La date manque, et l'écart entre les trois supports est signalé."
             }
           ]
@@ -317,8 +317,8 @@
         },
         {
           "type": "exemple",
-          "titre": "Ce qui s'est passé pour Sophie",
-          "texte": "Noé a enregistré son passage. Ensuite, la date a été recopiée dans un tableur et dans un courriel. Trois supports, trois versions. Personne n'a commis de faute : chaque copie a vécu sa vie. C'est l'une des difficultés que la gouvernance de la donnée aide à résoudre."
+          "titre": "Ce qui s'est passé pour la gestionnaire des salles",
+          "texte": "Le technicien de maintenance a enregistré son passage. Ensuite, la date a été recopiée dans un tableur et dans un courriel. Trois supports, trois versions. Personne n'a commis de faute : chaque copie a vécu sa vie. C'est l'une des difficultés que la gouvernance de la donnée aide à résoudre."
         },
         { "type": "activite", "ref": "m01-a3" },
         { "type": "activite", "ref": "m01-a4" },
@@ -333,7 +333,7 @@
       "type": "evaluation",
       "titre": "Quiz du module",
       "presentation": "une-par-une",
-      "introduction": "Quatre questions, une à la fois. Tu découvres la correction après chaque réponse. Il n'y a pas de limite de temps et tu pourras recommencer. Le seuil de réussite est de 70 %.",
+      "introduction": "Quatre questions, une à la fois. Vous découvrez la correction après chaque réponse. Il n'y a pas de limite de temps et vous pourrez recommencer. Le seuil de réussite est de 70 %.",
       "activites": ["m01-q1", "m01-q2", "m01-q3", "m01-q4"]
     }
   ],
@@ -359,7 +359,7 @@
       "type": "classement",
       "objectif": "os1-2",
       "notation": { "formative": true, "points": 1 },
-      "consigne": "Pour chaque donnée, indique s'il s'agit d'une donnée personnelle ou non.",
+      "consigne": "Pour chaque donnée, indiquez s'il s'agit d'une donnée personnelle ou non.",
       "categories": [
         { "id": "p", "texte": "Donnée personnelle" },
         { "id": "n", "texte": "Donnée non personnelle" }
@@ -373,7 +373,7 @@
         { "id": "6", "texte": "Le numéro d'inventaire d'un vidéoprojecteur", "categorie": "n", "explication": "Il désigne un équipement, pas une personne." }
       ],
       "explication": {
-        "correct": "Bravo, ton classement est juste. Retiens qu'une donnée est personnelle dès qu'elle permet d'identifier quelqu'un, directement ou indirectement.",
+        "correct": "Votre classement est juste. Retenez qu'une donnée est personnelle dès qu'elle permet d'identifier quelqu'un, directement ou indirectement.",
         "incorrect": "Certaines réponses sont à revoir. Une donnée est personnelle dès qu'elle permet d'identifier quelqu'un, directement (nom, photo) ou indirectement (numéro, identifiant)."
       }
     },
@@ -392,7 +392,7 @@
       "type": "choix-unique",
       "objectif": "os1-3",
       "notation": { "formative": true, "points": 1 },
-      "consigne": "Pour connaître la date réelle de la dernière révision de la chaudière, quelle source Sophie devrait-elle consulter en priorité ?",
+      "consigne": "Pour connaître la date réelle de la dernière révision de la chaudière, quelle source la gestionnaire des salles devrait-elle consulter en priorité ?",
       "choix": [
         { "id": "a", "texte": "Le tableur partagé, car c'est le plus facile à consulter", "feedback": "Le tableur est pratique, mais c'est souvent une copie : rien ne garantit qu'il soit à jour." },
         { "id": "b", "texte": "Le logiciel de suivi des interventions, prévu pour enregistrer ces opérations", "feedback": "C'est l'outil prévu pour cette activité : il fait en principe référence." },
@@ -400,15 +400,15 @@
       ],
       "reponse": "b",
       "explication": {
-        "correct": "L'outil prévu pour l'activité est en principe la source de référence. En cas de doute, Sophie peut vérifier auprès du technicien et signaler l'écart pour que les autres copies soient corrigées.",
-        "incorrect": "La meilleure option est le logiciel de suivi des interventions : c'est l'outil prévu pour enregistrer ces opérations. En cas de doute, Sophie peut vérifier auprès du technicien et signaler l'écart."
+        "correct": "L'outil prévu pour l'activité est en principe la source de référence. En cas de doute, la gestionnaire des salles peut vérifier auprès du technicien et signaler l'écart pour que les autres copies soient corrigées.",
+        "incorrect": "La meilleure option est le logiciel de suivi des interventions : c'est l'outil prévu pour enregistrer ces opérations. En cas de doute, la gestionnaire des salles peut vérifier auprès du technicien et signaler l'écart."
       }
     },
     "m01-q1": {
       "type": "choix-unique",
       "objectif": "os1-1",
       "notation": { "formative": false, "points": 1 },
-      "consigne": "Un tableau indique, pour chaque agent, sa date d'arrivée dans l'établissement. Ta responsable te demande combien d'agents sont arrivés cette année. Le chiffre que tu lui donnes est…",
+      "consigne": "Un tableau indique, pour chaque agent, sa date d'arrivée dans l'établissement. Votre responsable vous demande combien d'agents sont arrivés cette année. Le chiffre que vous lui donnez est…",
       "choix": [
         { "id": "a", "texte": "une donnée brute" },
         { "id": "b", "texte": "une information obtenue à partir de données" },
@@ -416,8 +416,8 @@
       ],
       "reponse": "b",
       "explication": {
-        "correct": "Oui : tu as compté et interprété des dates pour répondre à une question. C'est une information.",
-        "incorrect": "La bonne réponse est « une information obtenue à partir de données » : tu as compté et interprété des dates d'arrivée pour répondre à une question."
+        "correct": "Oui : vous avez compté et interprété des dates pour répondre à une question. C'est une information.",
+        "incorrect": "La bonne réponse est « une information obtenue à partir de données » : vous avez compté et interprété des dates d'arrivée pour répondre à une question."
       }
     },
     "m01-q2": {
@@ -452,9 +452,9 @@
       "type": "choix-unique",
       "objectif": "os1-3",
       "notation": { "formative": false, "points": 1 },
-      "consigne": "Tu trouves deux adresses différentes pour un même fournisseur : l'une dans un ancien tableur, l'autre dans l'application financière. Quel est le meilleur réflexe ?",
+      "consigne": "Vous trouvez deux adresses différentes pour un même fournisseur : l'une dans un ancien tableur, l'autre dans l'application financière. Quel est le meilleur réflexe ?",
       "choix": [
-        { "id": "a", "texte": "Utiliser l'adresse du tableur, que tu connais bien" },
+        { "id": "a", "texte": "Utiliser l'adresse du tableur, que vous connaissez bien" },
         { "id": "b", "texte": "Utiliser l'adresse de l'application financière et signaler l'écart à la personne qui gère le tableur" },
         { "id": "c", "texte": "Créer un nouveau tableur contenant les deux adresses" }
       ],

@@ -6,7 +6,7 @@
   "slugArchive": "validation-consolidation",
   "duree": 7,
   "statutContenu": "proposition - à valider (seuil, tentatives et reconnaissance à arbitrer)",
-  "objectif": "Vérifier que tu as compris les notions essentielles de la gouvernance de la donnée et que tu sais reconnaître les bonnes pratiques dans des situations professionnelles simples.",
+  "objectif": "Vérifier que vous avez compris les notions essentielles de la gouvernance de la donnée et que vous savez reconnaître les bonnes pratiques dans des situations professionnelles simples.",
   "objectifsSpecifiques": [
     { "id": "os7-1", "texte": "Reconnaître ce qu'est une donnée." },
     { "id": "os7-2", "texte": "Comprendre qu'une donnée peut être utilisée dans plusieurs services." },
@@ -28,16 +28,16 @@
     {
       "id": "m07-intro",
       "type": "lecon",
-      "titre": "À toi de jouer : une université, des données, des décisions",
+      "titre": "Mise en situation : une université, des données, des décisions",
       "blocs": [
         {
           "type": "texte",
-          "texte": "Tu as découvert comment les données sont créées, utilisées, vérifiées, partagées et organisées au sein de l'université.\n\nDans cette dernière activité, tu vas rencontrer plusieurs situations inspirées du quotidien des services. Pour chacune, choisis la réponse qui te semble la plus adaptée."
+          "texte": "Vous avez découvert comment les données sont créées, utilisées, vérifiées, partagées et organisées au sein de l'université.\n\nDans cette dernière activité, vous allez rencontrer plusieurs situations inspirées du quotidien des services. Pour chacune, choisissez la réponse qui vous semble la plus adaptée."
         },
         {
           "type": "texte",
-          "titre": "Comment se déroule la mission",
-          "texte": "- **Sept situations**, une seule réponse attendue pour chacune.\n- **Environ 5 à 8 minutes**, sans chronomètre.\n- Tu peux revenir sur une question et modifier ta réponse tant que tu n'as pas validé.\n- **Le résultat et les corrections** s'affichent après la validation de tes sept réponses.\n- Seuil de réussite retenu pour ce prototype : **70 %**, soit 5 bonnes réponses sur 7. Tu peux recommencer la mission.\n- Si tu t'interromps, tes réponses sont conservées : tu reprendras là où tu en étais."
+          "titre": "Comment se déroule le cas de synthèse",
+          "texte": "- **Sept situations**, une seule réponse attendue pour chacune.\n- **Environ 5 à 8 minutes**, sans chronomètre.\n- Vous pouvez revenir sur une question et modifier votre réponse tant que vous n'avez pas validé.\n- **Le résultat et les corrections** s'affichent après la validation de vos sept réponses.\n- Seuil de réussite retenu pour ce prototype : **70 %**, soit 5 bonnes réponses sur 7. Vous pouvez recommencer le cas de synthèse.\n- Si vous vous interrompez, vos réponses sont conservées : vous reprendrez là où vous en étiez."
         },
         {
           "type": "aretenir",
@@ -48,17 +48,17 @@
     {
       "id": "m07-mission",
       "type": "evaluation",
-      "titre": "Mission finale",
-      "surtitre": "Mission finale",
-      "libelleAcces": "Commencer la mission finale",
-      "libelleRecommencer": "Recommencer la mission",
+      "titre": "Cas de synthèse",
+      "surtitre": "Cas de synthèse",
+      "libelleAcces": "Commencer le cas de synthèse",
+      "libelleRecommencer": "Recommencer le cas de synthèse",
       "libelleValider": "Valider mes réponses",
       "presentation": "une-par-une",
       "correction": "differee",
-      "introduction": "Sept situations, une à la fois. Choisis la réponse qui te semble la plus adaptée : tu pourras revenir en arrière avant de valider, et découvrir ensuite les corrections.",
+      "introduction": "Sept situations, une à la fois. Choisissez la réponse qui vous semble la plus adaptée : vous pourrez revenir en arrière avant de valider, et découvrir ensuite les corrections.",
       "activites": ["m07-q1", "m07-q2", "m07-q3", "m07-q4", "m07-q5", "m07-q6", "m07-q7"],
-      "messageSeuilAtteint": "Bravo ! Tu as compris les principes essentiels de la gouvernance de la donnée. Tu sais désormais reconnaître l'importance de la qualité, de la structuration, du partage responsable et des règles communes. Ces connaissances t'aideront à contribuer, à ton niveau, à une meilleure gestion collective des données.",
-      "messageSeuilNonAtteint": "Tu as terminé cette tentative. Certaines notions méritent d'être revues : tu peux consulter les corrections et revenir sur les modules correspondants avant de recommencer.",
+      "messageSeuilAtteint": "Seuil de réussite atteint. Vous avez compris les principes essentiels de la gouvernance de la donnée. Vous savez désormais reconnaître l'importance de la qualité, de la structuration, du partage responsable et des règles communes. Ces connaissances vous aideront à contribuer, à votre niveau, à une meilleure gestion collective des données.",
+      "messageSeuilNonAtteint": "Vous avez terminé cette tentative. Certaines notions méritent d'être revues : vous pouvez consulter les corrections et revenir sur les modules correspondants avant de recommencer.",
       "ecranFinal": {
         "titre": "Ce que je retiens de la gouvernance de la donnée",
         "messages": [
@@ -204,10 +204,10 @@
       "type": "choix-unique",
       "objectif": "os7-7",
       "notation": { "formative": false, "points": 1 },
-      "consigne": "Tu dois créer un nouveau tableau de suivi. Un collègue t'indique qu'une source d'information institutionnelle pourrait déjà exister. Quel est le meilleur réflexe ?",
+      "consigne": "Vous devez créer un nouveau tableau de suivi. Un collègue vous indique qu'une source d'information institutionnelle pourrait déjà exister. Quel est le meilleur réflexe ?",
       "choix": [
         { "id": "a", "texte": "Créer un nouveau fichier sans vérification." },
-        { "id": "b", "texte": "Vérifier si la source existante répond au besoin et dans quelles conditions tu peux l'utiliser." },
+        { "id": "b", "texte": "Vérifier si la source existante répond au besoin et dans quelles conditions vous pouvez l'utiliser." },
         { "id": "c", "texte": "Copier plusieurs anciens tableaux sans contrôler leur actualité." }
       ],
       "reponse": "b",

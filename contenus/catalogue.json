@@ -4,11 +4,11 @@
   "titre": "La donnée, une affaire collective",
   "sousTitre": "Sensibilisation à la gouvernance de la donnée",
   "institution": "Université Paris-Saclay",
-  "introduction": "Tous les jours, tu saisis, consultes, transmets ou corriges des données : un dossier d'agent, une inscription, un prêt de livre, une facture, une intervention technique. Cette formation t'aide à comprendre pourquoi ces gestes comptent pour tout l'établissement, et quels réflexes simples permettent de mieux travailler ensemble.",
+  "introduction": "Tous les jours, vous saisissez, consultez, transmettez ou corrigez des données : un dossier d'agent, une inscription, un prêt de livre, une facture, une intervention technique. Cette formation vous aide à comprendre pourquoi ces gestes comptent pour tout l'établissement, et quels réflexes simples permettent de mieux travailler ensemble.",
   "public": "Personnels administratifs et techniques, quel que soit le service. Aucune connaissance préalable n'est nécessaire.",
   "objectifs": [
     "Expliquer simplement ce qu'est une donnée et ce qu'est la gouvernance de la donnée.",
-    "Comprendre pourquoi tes activités quotidiennes sont concernées.",
+    "Comprendre pourquoi vos activités quotidiennes sont concernées.",
     "Identifier les conséquences d'une donnée incorrecte ou mal structurée.",
     "Comprendre l'intérêt de règles, de référentiels et de responsabilités communes.",
     "Distinguer partage responsable des données et accès indiscriminé.",
@@ -61,10 +61,10 @@
   "carnet": {
     "titre": "Les données en jeu",
     "interrupteur": "Les données en jeu",
-    "vide": "Aucune donnée en jeu pour l'instant. Elles apparaîtront quand tu auras fait un choix.",
+    "vide": "Aucune donnée en jeu pour l'instant. Elles apparaîtront quand vous aurez fait un choix.",
     "misAJour": "Une donnée a bougé",
-    "trace": "Ta trace",
-    "etat": "Après ton choix",
+    "trace": "Votre trace",
+    "etat": "Après votre choix",
     "fermer": "Fermer",
     "donnees": [
       {
@@ -72,16 +72,16 @@
         "titre": "Affectations des agents",
         "module": 1,
         "depuis": "m01-l1",
-        "creee": "Julie · ressources humaines · fichier des agents",
-        "reprises": "Sophie s'en sert pour la liste des agents par service.",
-        "absente": "Elle n'est pas chez Noé, tant que personne ne la lui transmet."
+        "creee": "Ressources humaines · fichier des agents",
+        "reprises": "La gestionnaire des salles s'en sert pour la liste des agents par service.",
+        "absente": "Elle n'est pas chez le technicien de maintenance, tant que personne ne la lui transmet."
       },
       {
         "id": "pret",
         "titre": "Prêt d'ouvrage",
         "module": 1,
         "depuis": "m01-l2",
-        "creee": "Karim · bibliothèque · tableau des relances",
+        "creee": "Bibliothèque · tableau des relances",
         "reprises": "Le prêt sert à relancer les retards, à la bibliothèque.",
         "absente": "Il ne remonte pas aux ressources humaines."
       },
@@ -90,31 +90,31 @@
         "titre": "Intervention du bâtiment C",
         "module": 1,
         "depuis": "m01-l3",
-        "creee": "Noé · maintenance · logiciel de suivi des interventions",
-        "reprises": "Sophie la cherche pour savoir si la salle est utilisable.",
+        "creee": "Maintenance · logiciel de suivi des interventions",
+        "reprises": "La gestionnaire des salles la cherche pour savoir si la salle est utilisable.",
         "absente": "Elle n'existe pas à la bibliothèque."
       },
       {
         "id": "arrivee-camille",
-        "titre": "Arrivée de Camille",
+        "titre": "Arrivée d'un nouvel agent",
         "module": 2,
         "depuis": "m02-l1",
-        "creee": "Julie · ressources humaines · dossier agent",
-        "reprises": "Elle sert à Sophie pour le bureau, et peut servir à préparer les accès.",
-        "absente": "Karim ne la recrée pas : il cherche le nom déjà enregistré."
+        "creee": "Ressources humaines · dossier agent",
+        "reprises": "Elle sert à la gestionnaire des salles pour le bureau, et peut servir à préparer les accès.",
+        "absente": "Le bibliothécaire ne la recrée pas : il cherche le nom déjà enregistré."
       },
       {
         "id": "catalogue-biblio",
         "titre": "Catalogue de la bibliothèque",
         "module": 2,
         "depuis": "m02-l3",
-        "creee": "Karim · bibliothèque · catalogue d'ouvrages",
-        "reprises": "Sophie peut s'en servir pour un inventaire, dans un cadre défini.",
+        "creee": "Bibliothèque · catalogue d'ouvrages",
+        "reprises": "La gestionnaire des salles peut s'en servir pour un inventaire, dans un cadre défini.",
         "absente": "L'historique des prêts ne quitte pas la bibliothèque."
       },
       {
         "id": "identite",
-        "titre": "Identité de Camille",
+        "titre": "Identité du nouvel agent",
         "module": 3,
         "depuis": "m03-l3",
         "creee": "Plusieurs services ont recopié son nom, chacun à sa façon.",
@@ -126,8 +126,8 @@
         "titre": "Salle et effectif",
         "module": 4,
         "depuis": "m04-l1",
-        "creee": "Sophie · gestion des salles · numéro de salle",
-        "reprises": "Noé ou la logistique peuvent avoir besoin d'un effectif, pas des noms.",
+        "creee": "Gestion des salles · numéro de salle",
+        "reprises": "Le technicien de maintenance ou la logistique peuvent avoir besoin d'un effectif, pas des noms.",
         "absente": "Les noms des participants ne sont pas nécessaires pour préparer la salle."
       },
       {
@@ -135,7 +135,7 @@
         "titre": "Rémunérations",
         "module": 4,
         "depuis": "m04-l1",
-        "creee": "Julie · ressources humaines · dossier de paie",
+        "creee": "Ressources humaines · dossier de paie",
         "reprises": "Elles ne servent qu'aux personnes habilitées.",
         "absente": "Elles ne sont ni à la bibliothèque, ni à la maintenance."
       },
@@ -153,8 +153,8 @@
         "titre": "Inventaire des bâtiments",
         "module": 6,
         "depuis": "m06-l1",
-        "creee": "Noé · maintenance · inventaire des bâtiments",
-        "reprises": "Sophie peut s'en servir pour organiser une intervention.",
+        "creee": "Maintenance · inventaire des bâtiments",
+        "reprises": "La gestionnaire des salles peut s'en servir pour organiser une intervention.",
         "absente": "Un nouveau tableau n'existe que si quelqu'un le crée à côté."
       },
       {

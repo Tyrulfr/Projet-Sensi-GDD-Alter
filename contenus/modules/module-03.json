@@ -28,13 +28,13 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Julie te transmet la liste des agents inscrits à une session de formation : Camille, Karim, Noé.\n\nÀ première vue, tout y est… mais au moment de trier les inscriptions par date, plusieurs choses coincent."
+          "texte": "La gestionnaire RH vous transmet la liste des agents inscrits à une session de formation : trois agents.\n\nÀ première vue, tout y est… mais au moment de trier les inscriptions par date, plusieurs choses coincent."
         },
         {
           "type": "comparateur",
           "titre": "Qu'est-ce qui rend ce tableau difficile à utiliser ?",
           "disposition": "cartes",
-          "consigne": "Retourne une carte, ou sélectionne une cellule du tableau, pour examiner la critique. Examine les cinq difficultés.",
+          "consigne": "Retournez une carte, ou sélectionnez une cellule du tableau, pour examiner la critique. Examinez les cinq difficultés.",
           "avant": {
             "titre": "Tableau A : inscriptions reçues",
             "colonnes": ["Agent", "Service", "Date inscription"],
@@ -145,33 +145,33 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Sophie reçoit plusieurs listes au sujet de Camille. Elle y trouve :\n\n- Camille Martin ;\n- MARTIN Camille ;\n- C. Martin ;\n- Camille MARTIN.\n\nQuatre personnes, ou une seule ? Impossible de le savoir avec certitude à partir de ces seuls libellés."
+          "texte": "La gestionnaire des salles reçoit plusieurs listes au sujet du nouvel agent. Elle y trouve :\n\n- Camille Martin ;\n- MARTIN Camille ;\n- C. Martin ;\n- Camille MARTIN.\n\nQuatre personnes, ou une seule ? Impossible de le savoir avec certitude à partir de ces seuls libellés."
         },
         {
           "type": "decision",
           "id": "m03-d1",
-          "consigne": "Quatre libellés, peut-être une seule personne. Que fais-tu ?",
+          "consigne": "Quatre libellés, peut-être une seule personne. Que faites-vous ?",
           "donnee": "identite",
           "choix": [
             {
               "id": "a",
-              "texte": "Je fusionne les lignes : c'est sûrement Camille.",
-              "implication": "Sans identifiant, tu peux réunir deux personnes différentes, ou effacer une inscription réelle.",
-              "trace": "Libellés de Camille fusionnés sans vérification.",
+              "texte": "Je fusionne les lignes : c'est sûrement la même personne.",
+              "implication": "Sans identifiant, vous pouvez réunir deux personnes différentes, ou effacer une inscription réelle.",
+              "trace": "Libellés du nouvel agent fusionnés sans vérification.",
               "etat": "L'identité n'est pas fiable : les lignes ont été réunies trop tôt."
             },
             {
               "id": "b",
               "texte": "Je cherche un identifiant avant de conclure.",
-              "implication": "Le nom seul ne suffit pas. L'identifiant, créé une fois, permet de reconnaître Camille dans les autres services.",
-              "etat": "On cherche un identifiant avant de dire s'il s'agit de Camille."
+              "implication": "Le nom seul ne suffit pas. L'identifiant, créé une fois, permet de reconnaître le nouvel agent dans les autres services.",
+              "etat": "On cherche un identifiant avant de dire s'il s'agit du nouvel agent."
             },
             {
               "id": "c",
               "texte": "Je crée une quatrième fiche, une par libellé.",
-              "implication": "Camille existerait quatre fois. Chaque service continuerait de travailler sur une personne différente.",
+              "implication": "Le nouvel agent existerait quatre fois. Chaque service continuerait de travailler sur une personne différente.",
               "trace": "Une fiche de plus pour un libellé déjà vu.",
-              "etat": "Plusieurs fiches portent le nom de Camille."
+              "etat": "Plusieurs fiches portent le nom du nouvel agent."
             }
           ]
         },
@@ -223,7 +223,7 @@
       "blocs": [
         {
           "type": "situation",
-          "texte": "Tu aides Noé. Le formulaire demande la date de son intervention sur la chaudière du bâtiment C. Tu ne disposes pas de l'information vérifiée. Que fais-tu ?"
+          "texte": "Vous aidez le technicien de maintenance. Le formulaire demande la date de son intervention sur la chaudière du bâtiment C. Vous ne disposez pas de l'information vérifiée. Que faites-vous ?"
         },
         {
           "type": "activite",
@@ -232,7 +232,7 @@
             "donnee": "intervention",
             "effets": {
               "a": {
-                "trace": "Une date approximative a été saisie pour l'intervention de Noé.",
+                "trace": "Une date approximative a été saisie pour l'intervention du technicien de maintenance.",
                 "etat": "La date de la chaudière n'est pas vérifiée."
               },
               "b": {
@@ -253,8 +253,8 @@
         {
           "type": "exemple",
           "etiquette": "Bon à savoir",
-          "titre": "Tu n'as pas à tout corriger seul",
-          "texte": "Repérer une erreur ne veut pas dire la corriger soi-même. Selon ta mission et tes droits dans l'application, le bon geste peut être de la signaler au service compétent, qui saura vérifier et corriger à la source."
+          "titre": "Vous n'avez pas à tout corriger seul",
+          "texte": "Repérer une erreur ne veut pas dire la corriger soi-même. Selon votre mission et vos droits dans l'application, le bon geste peut être de la signaler au service compétent, qui saura vérifier et corriger à la source."
         },
         {
           "type": "aretenir",
@@ -265,18 +265,18 @@
     {
       "id": "m03-defi",
       "type": "evaluation",
-      "titre": "Le défi du module",
-      "surtitre": "Défi final",
-      "libelleAcces": "Relever le défi",
-      "libelleRecommencer": "Recommencer le défi",
+      "titre": "L'évaluation du module",
+      "surtitre": "Évaluation finale",
+      "libelleAcces": "Commencer l'évaluation",
+      "libelleRecommencer": "Recommencer l'évaluation",
       "presentation": "une-par-une",
-      "introduction": "Quatre situations, une question à la fois. Tu découvres la correction après chaque réponse, et tu peux recommencer le défi autant de fois que tu le souhaites.",
+      "introduction": "Quatre situations, une question à la fois. Vous découvrez la correction après chaque réponse, et vous pouvez recommencer l'évaluation autant de fois que vous le souhaitez.",
       "activites": ["m03-q1", "m03-q2", "m03-q3", "m03-q4"],
       "messagesResultat": [
-        { "min": 100, "texte": "Bravo ! Tu sais reconnaître ce qui rend une donnée fiable, structurée et réutilisable." },
-        { "min": 75, "texte": "Très bien. Relis la correction de la question à revoir : elle reprend une notion clé du module." },
-        { "min": 50, "texte": "C'est un bon début. Les corrections et les points à retenir t'aideront à consolider les notions de structure, d'identifiant et de référentiel." },
-        { "min": 0, "texte": "Ces notions sont nouvelles pour beaucoup de personnes. Prends le temps de relire les corrections, puis recommence le défi quand tu le souhaites." }
+        { "min": 100, "texte": "Vous savez reconnaître ce qui rend une donnée fiable, structurée et réutilisable." },
+        { "min": 75, "texte": "La plupart des notions sont acquises. Relisez la correction de la question à revoir : elle reprend une notion clé du module." },
+        { "min": 50, "texte": "Les bases sont posées. Les corrections et les points à retenir vous aideront à consolider les notions de structure, d'identifiant et de référentiel." },
+        { "min": 0, "texte": "Ces notions sont nouvelles pour beaucoup de personnes. Prenez le temps de relire les corrections, puis recommencez l'évaluation quand vous le souhaitez." }
       ]
     }
   ],
@@ -296,7 +296,7 @@
       "type": "classement",
       "objectif": "os3-1",
       "notation": { "formative": true, "points": 1 },
-      "consigne": "Pour chaque situation, choisis la dimension de qualité principalement concernée.",
+      "consigne": "Pour chaque situation, choisissez la dimension de qualité principalement concernée.",
       "categories": [
         { "id": "e", "texte": "Exactitude" },
         { "id": "c", "texte": "Complétude" },
@@ -312,7 +312,7 @@
         { "id": "5", "texte": "Inscription : un champ obligatoire du dossier n'est pas renseigné.", "categorie": "c", "explication": "Une information indispensable manque : c'est un problème de complétude." }
       ],
       "explication": {
-        "correct": "Bravo, tes associations sont justes. Dans la réalité, une même situation peut toucher plusieurs dimensions à la fois : des formats de date différents posent aussi un problème de cohérence, par exemple.",
+        "correct": "Vos associations sont justes. Dans la réalité, une même situation peut toucher plusieurs dimensions à la fois : des formats de date différents posent aussi un problème de cohérence, par exemple.",
         "incorrect": "Certaines associations sont à revoir : les explications ci-dessus précisent la dimension principalement concernée. Pas d'inquiétude : une même situation peut souvent toucher plusieurs dimensions à la fois."
       }
     },

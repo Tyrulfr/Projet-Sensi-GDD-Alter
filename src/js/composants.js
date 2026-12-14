@@ -254,7 +254,7 @@
   UI.schema = function (bloc) {
     var idDetail = uid('schema');
     var detail = h('div', { class: 'schema-detail', id: idDetail, role: 'status' },
-      h('p', { class: 'schema-invite', text: bloc.consigne || 'Sélectionne un service pour découvrir son usage de l\'information.' }));
+      h('p', { class: 'schema-invite', text: bloc.consigne || 'Sélectionnez un service pour découvrir son usage de l\'information.' }));
     var boutons = [];
     var cibles = h('ul', { class: 'schema-cibles schema-cibles-' + bloc.cibles.length });
     bloc.cibles.forEach(function (c) {
@@ -383,8 +383,8 @@
     var cartes = bloc.disposition === 'cartes';
     var detail = h('div', { class: 'comparateur-detail', id: prefixe + '-detail', tabindex: '-1' },
       h('p', { class: 'schema-invite', text: cartes
-        ? 'Retourne une carte ou sélectionne une cellule du tableau.'
-        : 'Sélectionne une cellule du tableau ou une difficulté de la liste.' }));
+        ? 'Retournez une carte ou sélectionnez une cellule du tableau.'
+        : 'Sélectionnez une cellule du tableau ou une difficulté de la liste.' }));
     var zoneSuite = h('div', { class: 'comparateur-suite' });
 
     function majSuite() {
@@ -485,7 +485,7 @@
               majProbleme(p.id);
               effacerMarques();
               detail.innerHTML = '';
-              detail.appendChild(h('p', { class: 'schema-invite', text: 'Retourne une carte ou sélectionne une cellule du tableau.' }));
+              detail.appendChild(h('p', { class: 'schema-invite', text: 'Retournez une carte ou sélectionnez une cellule du tableau.' }));
               return;
             }
             selectionner(p);
@@ -590,8 +590,8 @@
     etiquette: 'Simulateur', icone: '⚖', iconeCarte: '✉',
     question: 'Quelle conduite adopter ?',
     juste: 'Réflexe adapté', faux: 'Réflexe à revoir',
-    choixJuste: '✓ Ton choix, adapté', choixAttendu: '→ Conduite attendue', choixFaux: '✗ Ton choix, à revoir',
-    attendu: 'Conduite attendue', manque: 'Choisis une conduite avant de valider.',
+    choixJuste: '✓ Votre choix, adapté', choixAttendu: '→ Conduite attendue', choixFaux: '✗ Votre choix, à revoir',
+    attendu: 'Conduite attendue', manque: 'Choisissez une conduite avant de valider.',
     valider: 'Valider ma décision', reflexe: 'Le bon réflexe',
     bilan: 'réflexe adapté|réflexes adaptés', recommencer: 'Recommencer le simulateur', revoir: ''
   };
@@ -810,8 +810,8 @@
   var CONSIGNES_TYPE = {
     'choix-unique': 'Une seule réponse possible.',
     'choix-multiple': 'Plusieurs réponses possibles.',
-    'vrai-faux': 'Choisis vrai ou faux.',
-    'classement': 'Choisis une catégorie pour chaque élément.'
+    'vrai-faux': 'Choisissez vrai ou faux.',
+    'classement': 'Choisissez une catégorie pour chaque élément.'
   };
 
   /*
@@ -854,9 +854,9 @@
       if (!correction) { return null; }
       var choisi = activite.type === 'choix-multiple' ? (donnees || []).indexOf(idChoix) >= 0 : donnees === idChoix;
       var bon = activite.type === 'choix-multiple' ? attendu.indexOf(idChoix) >= 0 : attendu === idChoix;
-      if (bon && choisi) { return { classe: 'juste', texte: '✓ Ta réponse, correcte' }; }
+      if (bon && choisi) { return { classe: 'juste', texte: '✓ Votre réponse, correcte' }; }
       if (bon) { return { classe: 'attendue', texte: '→ Réponse attendue' }; }
-      if (choisi) { return { classe: 'fausse', texte: '✗ Ta réponse, incorrecte' }; }
+      if (choisi) { return { classe: 'fausse', texte: '✗ Votre réponse, incorrecte' }; }
       return null;
     }
 
@@ -871,9 +871,9 @@
         var annot = null;
         if (correction) {
           var choisi = donnees === c.b, bon = attendu === c.b;
-          if (bon && choisi) { annot = { classe: 'juste', texte: '✓ Ta réponse, correcte' }; }
+          if (bon && choisi) { annot = { classe: 'juste', texte: '✓ Votre réponse, correcte' }; }
           else if (bon) { annot = { classe: 'attendue', texte: '→ Réponse attendue' }; }
-          else if (choisi) { annot = { classe: 'fausse', texte: '✗ Ta réponse, incorrecte' }; }
+          else if (choisi) { annot = { classe: 'fausse', texte: '✗ Votre réponse, incorrecte' }; }
         }
         fieldset.appendChild(option('radio', nom, c.v, c.t, donnees === c.b, annot));
       });
@@ -942,8 +942,8 @@
             if (code === null) {
               zoneMessage.innerHTML = '';
               zoneMessage.appendChild(h('p', { class: 'message-alerte', text: activite.type === 'classement'
-                ? 'Choisis une catégorie pour chaque élément avant de valider.'
-                : 'Choisis au moins une réponse avant de valider.' }));
+                ? 'Choisissez une catégorie pour chaque élément avant de valider.'
+                : 'Choisissez au moins une réponse avant de valider.' }));
               return;
             }
             if (o.valider) { o.valider(code); }
@@ -1022,7 +1022,7 @@
 
     var champs = h('fieldset', { class: 'activite-champs' }, h('legend', null, [
       h('span', { class: 'activite-consigne', text: bloc.consigne }),
-      h('span', { class: 'activite-aide', text: 'Une seule réponse. Tu pourras la modifier.' })
+      h('span', { class: 'activite-aide', text: 'Une seule réponse. Vous pourrez la modifier.' })
     ]));
     (bloc.choix || []).forEach(function (c) {
       var cid = id + '-' + c.id;
@@ -1043,10 +1043,10 @@
     var implication = null;
     if (choixRetenu) {
       var contenuImplication = o.video
-        ? [h('p', { class: 'feedback-titre', text: 'Ce que ton choix change' }), UI.video(o.video)]
+        ? [h('p', { class: 'feedback-titre', text: 'Ce que votre choix change' }), UI.video(o.video)]
         : (function () {
           var texteImplication = [
-            h('p', { class: 'feedback-titre', text: 'Ce que ton choix change' }),
+            h('p', { class: 'feedback-titre', text: 'Ce que votre choix change' }),
             h('p', { text: choixRetenu.implication })
           ];
           var figure = schemaEcart(choixRetenu.schema);
@@ -1066,7 +1066,7 @@
           var coche = champs.querySelector('input[name="' + id + '"]:checked');
           if (!coche) {
             message.innerHTML = '';
-            message.appendChild(h('p', { class: 'message-alerte', text: 'Choisis une réponse avant de valider.' }));
+            message.appendChild(h('p', { class: 'message-alerte', text: 'Choisissez une réponse avant de valider.' }));
             message.focus();
             return;
           }
@@ -1081,7 +1081,7 @@
     }
 
     return h('div', { class: 'bloc bloc-decision', id: id }, [
-      h('p', { class: 'bloc-etiquette' }, [h('span', { 'aria-hidden': 'true', text: '✎ ' }), 'À toi de décider']),
+      h('p', { class: 'bloc-etiquette' }, [h('span', { 'aria-hidden': 'true', text: '✎ ' }), 'À vous de décider']),
       champs,
       message,
       implication,
@@ -1093,7 +1093,7 @@
     o = o || {};
     var secours = h('p', {
       class: 'video-secours', hidden: true,
-      text: 'La vidéo ne s\'affiche pas. Choisis la version texte, en haut de la page.'
+      text: 'La vidéo ne s\'affiche pas. Choisissez la version texte, en haut de la page.'
     });
     var lecteur = h('video', {
       controls: true, playsinline: true, preload: 'metadata', src: src,
@@ -1158,9 +1158,9 @@
             h('p', null, [h('span', { class: 'carnet-role', text: def.creee || 'Créée' }), ' ', e.creee]),
             h('p', null, [h('span', { class: 'carnet-role', text: def.reprises || 'Reprise' }), ' ', e.reprises]),
             h('p', null, [h('span', { class: 'carnet-role', text: def.absente || 'Absente' }), ' ', e.absente]),
-            e.etat ? h('p', { class: 'carnet-etat' }, [h('span', { class: 'carnet-role', text: def.etat || 'Après ton choix' }), ' ', e.etat]) : null,
+            e.etat ? h('p', { class: 'carnet-etat' }, [h('span', { class: 'carnet-role', text: def.etat || 'Après votre choix' }), ' ', e.etat]) : null,
             e.traces.length ? h('ul', { class: 'carnet-traces' }, e.traces.map(function (t) {
-              return h('li', null, [h('span', { class: 'carnet-role', text: def.trace || 'Ta trace' }), ' ', t]);
+              return h('li', null, [h('span', { class: 'carnet-role', text: def.trace || 'Votre trace' }), ' ', t]);
             })) : null
           ]);
         }))
